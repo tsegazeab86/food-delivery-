@@ -1,0 +1,6 @@
+{
+  "name": "Meaza Injibara | መዓዛ እንጅባራ",
+  "description": "Authentic Ethiopian and international food delivery across Injibara and Awi Zone with live courier tracking, bilingual Amharic and English support, and local mobile payments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
