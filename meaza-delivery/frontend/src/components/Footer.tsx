@@ -112,7 +112,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/about')}
-                className="hover:text-[#F97316] transition-colors"
+                className="qb-nav-link hover:text-[#F97316] transition-colors py-0.5"
               >
                 {t.nav.about}
               </button>
@@ -186,7 +186,11 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      <div className="border-t border-gray-800 py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="qb-divider-shimmer" aria-hidden="true" />
+      </div>
+
+      <div className="py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
         <span>© {new Date().getFullYear()} QuickBite Food Delivery Platform.</span>
         <span>{t.common.previewModeNotice}</span>
       </div>

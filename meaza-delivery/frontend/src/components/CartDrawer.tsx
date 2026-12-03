@@ -111,9 +111,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ open, onClose }) => {
                 </button>
               )}
             </div>
-            <div className="h-1.5 w-full rounded-full bg-gray-200 overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-gray-200 overflow-hidden">
               <div
-                className="qb-progress-sheen h-full bg-[#F97316] rounded-full transition-transform duration-300 origin-left"
+                className="qb-progress-striped h-full rounded-full transition-transform duration-300 origin-left"
                 style={{ transform: `scaleX(${progressPct / 100})` }}
               />
             </div>
@@ -261,10 +261,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ open, onClose }) => {
               <button
                 type="button"
                 onClick={() => goTo('/checkout')}
-                className="qb-btn-shine min-h-[44px] rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                className="qb-btn-shine qb-btn-gradient-slide qb-btn-arrow-slide min-h-[44px] rounded-xl text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
               >
                 <span>{lang === 'am' ? 'ክፍያ ቀጥል' : 'Checkout'}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 qb-arrow-icon" />
               </button>
             </div>
           </div>

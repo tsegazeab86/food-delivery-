@@ -67,10 +67,10 @@ export const ContactPage: React.FC = () => {
       </div>
 
       {/* Support Channel Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="bg-white border border-gray-200/90 rounded-2xl p-6 space-y-2 shadow-xs">
+      <div className="qb-stagger grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="qb-card-stack qb-icon-bounce-host bg-white border border-gray-200/90 rounded-2xl p-6 space-y-2 shadow-xs">
           <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#F97316] flex items-center justify-center">
-            <Phone className="w-5 h-5" />
+            <Phone className="w-5 h-5 qb-icon-bounce" />
           </div>
           <h2 className="font-display text-base font-bold text-[#111827] pt-1">
             {t.contact.phoneTitle}
@@ -79,9 +79,9 @@ export const ContactPage: React.FC = () => {
           <p className="text-xs text-gray-500">{t.contact.phoneHours}</p>
         </div>
 
-        <div className="bg-white border border-gray-200/90 rounded-2xl p-6 space-y-2 shadow-xs">
+        <div className="qb-card-stack qb-icon-bounce-host bg-white border border-gray-200/90 rounded-2xl p-6 space-y-2 shadow-xs">
           <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#F97316] flex items-center justify-center">
-            <Mail className="w-5 h-5" />
+            <Mail className="w-5 h-5 qb-icon-bounce" />
           </div>
           <h2 className="font-display text-base font-bold text-[#111827] pt-1">
             {t.contact.emailTitle}
@@ -90,9 +90,9 @@ export const ContactPage: React.FC = () => {
           <p className="text-xs text-gray-500">{t.contact.emailHours}</p>
         </div>
 
-        <div className="bg-white border border-gray-200/90 rounded-2xl p-6 space-y-2 shadow-xs">
+        <div className="qb-card-stack qb-icon-bounce-host bg-white border border-gray-200/90 rounded-2xl p-6 space-y-2 shadow-xs">
           <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#F97316] flex items-center justify-center">
-            <MapPin className="w-5 h-5" />
+            <MapPin className="w-5 h-5 qb-icon-bounce" />
           </div>
           <h2 className="font-display text-base font-bold text-[#111827] pt-1">
             {t.contact.zonesTitle}
@@ -180,7 +180,7 @@ export const ContactPage: React.FC = () => {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full min-h-[42px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                  className="qb-input-glow w-full min-h-[42px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
                 />
               </div>
 
@@ -194,7 +194,7 @@ export const ContactPage: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full min-h-[42px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                  className="qb-input-glow w-full min-h-[42px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
                 />
               </div>
 
@@ -206,7 +206,7 @@ export const ContactPage: React.FC = () => {
                   id="sup-topic"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="w-full min-h-[42px] px-3.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/30"
+                  className="qb-input-glow w-full min-h-[42px] px-3.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none"
                 >
                   <option value="Order Status">
                     {lang === 'am' ? 'የትዕዛዝ ሁኔታ' : 'Order Status'}
@@ -234,13 +234,13 @@ export const ContactPage: React.FC = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.contact.messagePlaceholder}
-                  className="w-full p-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                  className="qb-input-glow w-full p-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full min-h-[44px] rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                className="qb-btn-shine qb-btn-gradient-slide qb-btn-3d-press w-full min-h-[44px] rounded-xl text-white text-sm font-semibold inline-flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4" />
                 <span>{t.contact.sendMessage}</span>

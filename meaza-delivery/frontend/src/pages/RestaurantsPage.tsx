@@ -101,7 +101,7 @@ export const RestaurantsPage: React.FC = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t.restaurants.searchPlaceholder}
             aria-label={t.restaurants.searchPlaceholder}
-            className="w-full min-h-[44px] pl-10 pr-4 rounded-xl bg-white border border-gray-200 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+            className="qb-input-glow w-full min-h-[44px] pl-10 pr-4 rounded-xl bg-white border border-gray-200 text-sm text-[#111827] focus:outline-none"
           />
         </div>
       </div>

@@ -152,7 +152,7 @@ export const PartnerPage: React.FC = () => {
                           ? 'ኤሌክትሪክ ሞተር / ብስክሌት'
                           : 'Electric Scooter / E-Bike'
                     }
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
                   />
                 </div>
 
@@ -167,7 +167,7 @@ export const PartnerPage: React.FC = () => {
                     value={applicantName}
                     onChange={(e) => setApplicantName(e.target.value)}
                     placeholder={lang === 'am' ? 'አበበ ከበደ' : 'Abebe Kebede'}
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
                   />
                 </div>
               </div>
@@ -184,7 +184,7 @@ export const PartnerPage: React.FC = () => {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+251 911 234 567"
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
                   />
                 </div>
 
@@ -199,7 +199,7 @@ export const PartnerPage: React.FC = () => {
                     value={cityArea}
                     onChange={(e) => setCityArea(e.target.value)}
                     placeholder={lang === 'am' ? 'እንጅባራ ማዕከል / ቦሌ' : 'Injibara Center / Bole'}
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
                   />
                 </div>
               </div>
@@ -256,7 +256,7 @@ export const PartnerPage: React.FC = () => {
 
               <button
                 type="submit"
-                className="qb-btn-shine min-h-[46px] px-6 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold"
+                className="qb-btn-shine qb-btn-gradient-slide qb-btn-3d-press min-h-[46px] px-6 rounded-xl text-white text-sm font-semibold"
               >
                 {t.partner.submitApplication}
               </button>
@@ -280,7 +280,7 @@ export const PartnerPage: React.FC = () => {
               {partnerApplications.map((app) => (
                 <div
                   key={app.id}
-                  className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 space-y-1"
+                  className="qb-card-stack p-4 rounded-2xl bg-gray-50 border border-gray-200/80 space-y-1"
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-[#F97316] uppercase">

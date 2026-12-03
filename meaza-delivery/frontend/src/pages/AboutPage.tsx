@@ -76,10 +76,10 @@ export const AboutPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/restaurants')}
-              className="qb-btn-shine min-h-[46px] px-6 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
+              className="qb-btn-shine qb-btn-gradient-slide qb-btn-arrow-slide min-h-[46px] px-6 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
             >
               <span>{t.about.exploreRestaurants}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 qb-arrow-icon" />
             </button>
             <button
               type="button"
@@ -109,8 +109,8 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Platform Key Figures */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
+      <section className="qb-stagger grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="qb-card-stack bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
           <div className="text-xs font-medium text-gray-500">{t.about.statKitchens}</div>
           <div className="font-display text-2xl sm:text-3xl font-bold text-[#111827] font-mono tabular-nums mt-1.5">
             {restaurants.length}
@@ -118,7 +118,7 @@ export const AboutPage: React.FC = () => {
           <div className="text-xs text-gray-500 mt-1">{t.about.statKitchensSub}</div>
         </div>
 
-        <div className="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
+        <div className="qb-card-stack bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
           <div className="text-xs font-medium text-gray-500">{t.about.statCategories}</div>
           <div className="font-display text-2xl sm:text-3xl font-bold text-[#111827] font-mono tabular-nums mt-1.5">
             {categories.length}
@@ -126,7 +126,7 @@ export const AboutPage: React.FC = () => {
           <div className="text-xs text-gray-500 mt-1">{t.about.statCategoriesSub}</div>
         </div>
 
-        <div className="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
+        <div className="qb-card-stack bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
           <div className="text-xs font-medium text-gray-500">{t.about.statStages}</div>
           <div className="font-display text-2xl sm:text-3xl font-bold text-[#111827] font-mono tabular-nums mt-1.5">
             7
@@ -134,7 +134,7 @@ export const AboutPage: React.FC = () => {
           <div className="text-xs text-gray-500 mt-1">{t.about.statStagesSub}</div>
         </div>
 
-        <div className="bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
+        <div className="qb-card-stack bg-white border border-gray-200/90 rounded-2xl p-5 shadow-xs">
           <div className="text-xs font-medium text-gray-500">{t.about.statCurrency}</div>
           <div className="font-display text-2xl sm:text-3xl font-bold text-[#F97316] font-mono tabular-nums mt-1.5">
             ETB
@@ -179,10 +179,10 @@ export const AboutPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={pillar.onAction}
-                    className="text-xs font-semibold text-[#111827] hover:text-[#F97316] inline-flex items-center gap-1.5 transition-colors"
+                    className="qb-btn-arrow-slide text-xs font-semibold text-[#111827] hover:text-[#F97316] inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>{pillar.actionLabel}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 qb-arrow-icon" />
                   </button>
                 </div>
               </article>
@@ -192,12 +192,13 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Architecture Readiness Banner */}
-      <section className="qb-card-sheen relative bg-[#111827] text-white rounded-3xl p-7 sm:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <section className="qb-card-sheen relative bg-[#111827] text-white rounded-3xl p-7 sm:p-11 overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div
           aria-hidden="true"
           className="qb-tibeb-bar absolute top-0 left-0 right-0 h-[3px]"
         />
-        <div className="max-w-xl">
+        <div aria-hidden="true" className="qb-bg-orbs" />
+        <div className="relative z-10 max-w-xl">
           <p className="font-hand text-2xl text-[#F97316] leading-none">{t.about.engEyebrow}</p>
           <h2
             className="font-display text-2xl sm:text-3xl font-bold mt-2 leading-tight"
@@ -208,18 +209,18 @@ export const AboutPage: React.FC = () => {
           <p className="text-sm text-gray-300 mt-3 leading-relaxed">{t.about.engDesc}</p>
         </div>
 
-        <div className="flex flex-wrap gap-3 shrink-0">
+        <div className="relative z-10 flex flex-wrap gap-3 shrink-0">
           <button
             type="button"
             onClick={() => navigate('/login')}
-            className="qb-btn-shine min-h-[46px] px-6 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold whitespace-nowrap"
+            className="qb-btn-shine qb-btn-gradient-slide min-h-[46px] px-6 rounded-xl text-white text-sm font-semibold whitespace-nowrap"
           >
             {t.about.signInPreview}
           </button>
           <button
             type="button"
             onClick={() => navigate('/contact')}
-            className="min-h-[46px] px-6 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition-colors whitespace-nowrap"
+            className="qb-btn-morph-pill min-h-[46px] px-6 rounded-xl bg-white/10 hover:bg-white hover:text-[#111827] text-white text-sm font-semibold transition-colors whitespace-nowrap"
           >
             {t.about.contactSupport}
           </button>

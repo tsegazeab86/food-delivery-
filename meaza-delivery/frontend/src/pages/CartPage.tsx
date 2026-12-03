@@ -173,7 +173,7 @@ export const CartPage: React.FC = () => {
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value)}
                   placeholder={t.cart.promoPlaceholder}
-                  className="w-full min-h-[40px] pl-8 pr-3 rounded-xl border border-gray-300 text-xs font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#F97316]/30"
+                  className="qb-input-glow w-full min-h-[40px] pl-8 pr-3 rounded-xl border border-gray-300 text-xs font-mono uppercase focus:outline-none"
                 />
               </div>
               <button
@@ -244,10 +244,10 @@ export const CartPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/checkout')}
-            className="qb-btn-shine w-full min-h-[48px] px-5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold flex items-center justify-center gap-2"
+            className="qb-btn-shine qb-btn-gradient-slide qb-btn-3d-press qb-btn-arrow-slide w-full min-h-[48px] px-5 rounded-xl text-white text-sm font-semibold flex items-center justify-center gap-2"
           >
             <span>{t.cart.proceedCheckout}</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 qb-arrow-icon" />
           </button>
         </div>
       </div>

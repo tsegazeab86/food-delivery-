@@ -86,6 +86,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         }`}
       >
         <div>
+          <div aria-hidden="true" className="h-[3px] w-full qb-tibeb-bar" />
           <div className="h-16 px-5 border-b border-gray-800 flex items-center justify-between">
             <button
               type="button"
@@ -121,13 +122,13 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                     onSelectTab(item.id);
                     setSidebarOpen(false);
                   }}
-                  className={`w-full min-h-[44px] px-3.5 rounded-lg text-sm font-medium flex items-center gap-3 transition-colors ${
+                  className={`qb-icon-bounce-host w-full min-h-[44px] px-3.5 rounded-lg text-sm font-medium flex items-center gap-3 transition-colors ${
                     active
-                      ? 'bg-[#F97316] text-white'
+                      ? 'qb-btn-gradient-slide text-white'
                       : 'text-gray-300 hover:bg-gray-800 hover:text-white'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className="w-4 h-4 shrink-0 qb-icon-bounce" />
                   <span className="truncate">{item.label}</span>
                 </button>
               );

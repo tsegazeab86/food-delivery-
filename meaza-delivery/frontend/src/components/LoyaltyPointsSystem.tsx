@@ -116,7 +116,7 @@ export const LoyaltyPointsSystem: React.FC<LoyaltyPointsSystemProps> = ({
                     key={pts}
                     type="button"
                     onClick={() => handleSelectPoints(pts)}
-                    className={`min-h-[38px] px-3.5 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors font-mono tabular-nums ${
+                    className={`qb-btn-3d-press min-h-[38px] px-3.5 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors font-mono tabular-nums ${
                       active
                         ? 'bg-[#F97316] text-white border-[#F97316]'
                         : 'bg-gray-50 text-[#111827] border-gray-200 hover:border-[#F97316]'
@@ -200,16 +200,18 @@ export const LoyaltyPointsSystem: React.FC<LoyaltyPointsSystemProps> = ({
 
   return (
     <section className="bg-white border border-gray-200/90 rounded-2xl p-5 sm:p-6 space-y-5 shadow-xs">
-      {/* Dark contrast summary card */}
-      <div className="qb-card-sheen rounded-2xl bg-[#111827] text-white p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      {/* Dark contrast summary card with Conic Border + Ambient Orbs + Glass Badge */}
+      <div className="qb-card-conic-border rounded-2xl p-[1.5px]">
+      <div className="qb-card-sheen relative rounded-[15px] bg-[#111827] text-white p-5 sm:p-6 space-y-4 overflow-hidden">
+        <div className="qb-bg-orbs" aria-hidden="true" />
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="font-hand text-xl text-[#F97316] leading-none">{t.loyalty.eyebrow}</p>
             <h2 className="font-display text-xl sm:text-2xl font-bold mt-1">{t.loyalty.title}</h2>
             <p className="text-xs text-gray-300 mt-1 max-w-xl">{t.loyalty.subtitle}</p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-semibold text-orange-300 shrink-0">
+          <div className="qb-glass-panel px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs font-semibold text-orange-300 shrink-0">
             <Award className="w-4 h-4 text-[#F97316]" />
             <span>
               {t.loyalty.tierLabel}: {localizeLoyaltyTier(tierInfo.tier, lang)}
@@ -270,13 +272,14 @@ export const LoyaltyPointsSystem: React.FC<LoyaltyPointsSystemProps> = ({
               {t.loyalty.earnRateLabel} · {t.loyalty.redeemRateLabel}
             </span>
           </div>
-          <div className="h-2 w-full rounded-full bg-white/15 overflow-hidden">
+          <div className="h-2.5 w-full rounded-full bg-white/15 overflow-hidden">
             <div
-              className="qb-progress-sheen h-full bg-[#F97316] rounded-full origin-left transition-transform duration-300"
+              className="qb-progress-striped h-full rounded-full origin-left transition-transform duration-300"
               style={{ transform: `scaleX(${tierInfo.progressPct / 100})` }}
             />
           </div>
         </div>
+      </div>
       </div>
 
       {/* Points Earned & Redeemed Per Order Ledger */}

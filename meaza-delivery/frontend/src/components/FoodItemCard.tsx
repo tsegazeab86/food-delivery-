@@ -37,9 +37,20 @@ export const FoodItemCard: React.FC<FoodItemCardProps> = ({
   const inCartItem = cart.find((c) => c.menuItem.id === item.id);
   const qty = inCartItem?.quantity || 0;
 
+  const handleSpotlightMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+    const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+    e.currentTarget.style.setProperty('--mx', `${x.toFixed(1)}%`);
+    e.currentTarget.style.setProperty('--my', `${y.toFixed(1)}%`);
+  };
+
   return (
-    <article className="qb-card-lift group bg-white border border-gray-200/90 rounded-2xl p-4 sm:p-5 flex gap-4 sm:gap-5 hover:border-[#F97316]/45">
-      <div className="flex-1 min-w-0 flex flex-col justify-between">
+    <article
+      onMouseMove={handleSpotlightMove}
+      className="qb-card-lift qb-card-spotlight group bg-white border border-gray-200/90 rounded-2xl p-4 sm:p-5 flex gap-4 sm:gap-5 hover:border-[#F97316]/45"
+    >
+      <div className="flex-1 min-w-0 flex flex-col justify-between relative z-[2]">
         <div>
           <div className="text-xs text-gray-500 flex items-center gap-1.5 flex-wrap">
             <span className="font-medium">{formatCategory(item.category)}</span>
@@ -105,7 +116,7 @@ export const FoodItemCard: React.FC<FoodItemCardProps> = ({
               className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all duration-150 ${
                 disabled
                   ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                  : 'bg-[#111827] hover:bg-[#F97316] text-white shadow-xs active:scale-[0.97]'
+                  : 'qb-btn-shine qb-btn-jelly bg-[#111827] hover:bg-[#F97316] text-white shadow-xs active:scale-[0.97]'
               }`}
             >
               <Plus className="w-3.5 h-3.5" />

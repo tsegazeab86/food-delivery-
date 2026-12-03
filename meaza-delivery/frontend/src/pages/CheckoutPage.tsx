@@ -182,7 +182,7 @@ export const CheckoutPage: React.FC = () => {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder={lang === 'am' ? 'ትግስት ኃይሉ' : 'Tigist Hailu'}
-                className="w-full min-h-[44px] px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none"
               />
             </div>
 
@@ -197,7 +197,7 @@ export const CheckoutPage: React.FC = () => {
                 value={customerPhone}
                 onChange={(e) => setCustomerPhone(e.target.value)}
                 placeholder="+251 911 234 891"
-                className="w-full min-h-[44px] px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none"
               />
             </div>
 
@@ -216,7 +216,7 @@ export const CheckoutPage: React.FC = () => {
                     ? 'ቦሌ አትላስ አፓርታማ 4B፣ አዲስ አበባ'
                     : 'Bole Atlas Apt 4B, Addis Ababa'
                 }
-                className="w-full min-h-[44px] px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none"
               />
             </div>
 
@@ -230,7 +230,7 @@ export const CheckoutPage: React.FC = () => {
                 value={instructions}
                 onChange={(e) => setInstructions(e.target.value)}
                 placeholder={t.checkout.instructionsPlaceholder}
-                className="w-full p-3 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                className="qb-input-glow w-full p-3 rounded-lg border border-gray-300 text-sm focus:outline-none"
               />
             </div>
           </div>
@@ -359,7 +359,7 @@ export const CheckoutPage: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="qb-btn-shine w-full min-h-[48px] rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold disabled:opacity-60"
+            className="qb-btn-shine qb-btn-gradient-slide qb-btn-3d-press w-full min-h-[48px] rounded-xl text-white text-sm font-semibold disabled:opacity-60"
           >
             {submitting
               ? t.checkout.submitting

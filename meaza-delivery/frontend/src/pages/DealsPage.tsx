@@ -53,7 +53,7 @@ export const DealsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/restaurants')}
-              className="qb-btn-shine min-h-[44px] px-5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold"
+              className="qb-btn-shine qb-btn-gradient-slide qb-btn-3d-press min-h-[44px] px-5 rounded-xl text-white text-sm font-semibold"
             >
               {t.home.orderNow}
             </button>
@@ -95,7 +95,8 @@ export const DealsPage: React.FC = () => {
             return (
               <article
                 key={promo.code}
-                className="qb-card-lift bg-white border border-gray-200/90 rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-xs"
+                data-active={isApplied}
+                className="qb-card-lift qb-border-marching bg-white rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-xs"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-3 text-xs">
@@ -136,10 +137,10 @@ export const DealsPage: React.FC = () => {
                         const res = applyPromoCode(promo.code);
                         if (!res.ok) showToast(res.message);
                       }}
-                      className={`min-h-[38px] px-4 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${
+                      className={`qb-btn-3d-press min-h-[38px] px-4 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${
                         isApplied
                           ? 'bg-emerald-600 text-white'
-                          : 'bg-[#111827] hover:bg-gray-800 text-white'
+                          : 'bg-[#111827] hover:bg-[#F97316] text-white'
                       }`}
                     >
                       {isApplied && <Check className="w-3.5 h-3.5" />}
@@ -152,6 +153,8 @@ export const DealsPage: React.FC = () => {
           })}
         </div>
       </section>
+
+      <div className="qb-divider-shimmer" aria-hidden="true" />
 
       {/* Value Dishes Under 600 ETB */}
       <section className="space-y-5">

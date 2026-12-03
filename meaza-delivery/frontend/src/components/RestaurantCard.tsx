@@ -19,9 +19,18 @@ export const RestaurantCard: React.FC<RestaurantCardProps> = ({ restaurant, onSe
   const desc = getDescription(restaurant);
   const addr = getAddress(restaurant);
 
+  const handleSpotlightMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+    const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+    e.currentTarget.style.setProperty('--mx', `${x.toFixed(1)}%`);
+    e.currentTarget.style.setProperty('--my', `${y.toFixed(1)}%`);
+  };
+
   return (
     <article
       onClick={() => onSelect(restaurant.id)}
+      onMouseMove={handleSpotlightMove}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
@@ -30,7 +39,7 @@ export const RestaurantCard: React.FC<RestaurantCardProps> = ({ restaurant, onSe
           onSelect(restaurant.id);
         }
       }}
-      className="qb-card-lift group bg-white border border-gray-200/90 rounded-2xl overflow-hidden cursor-pointer hover:border-[#F97316]/60 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+      className="qb-card-lift qb-card-spotlight group bg-white border border-gray-200/90 rounded-2xl overflow-hidden cursor-pointer hover:border-[#F97316]/60 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
     >
       <div className="relative aspect-[16/10] w-full bg-gray-100 overflow-hidden">
         <SafeImage
@@ -53,20 +62,20 @@ export const RestaurantCard: React.FC<RestaurantCardProps> = ({ restaurant, onSe
             toggleFavoriteRestaurant(restaurant.id);
           }}
           aria-label={isFav ? t.detail.removeFavorite : t.detail.saveFavorite}
-          className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md hover:bg-white shadow-sm flex items-center justify-center transition-transform active:scale-95"
+          className="qb-icon-bounce-host absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md hover:bg-white shadow-sm flex items-center justify-center transition-transform active:scale-95"
         >
           <Heart
-            className={`w-4 h-4 transition-colors ${
+            className={`w-4 h-4 qb-icon-bounce transition-colors ${
               isFav ? 'fill-[#F97316] text-[#F97316] animate-heart-pop' : 'text-gray-700'
             }`}
           />
         </button>
 
         {restaurant.isOpen && (
-          <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 pointer-events-none">
-            <span className="text-xs font-semibold tracking-wide inline-flex items-center gap-1">
+          <div className="qb-btn-arrow-slide absolute bottom-3 left-4 right-4 flex items-center justify-between text-white opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 pointer-events-none">
+            <span className="qb-corner-brackets px-2.5 py-1 text-xs font-semibold tracking-wide inline-flex items-center gap-1.5 bg-black/45 backdrop-blur-xs rounded-md">
               <span>{lang === 'am' ? 'ዝርዝር ምግብ ይመልከቱ' : 'Explore Menu'}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 qb-arrow-icon" />
             </span>
           </div>
         )}
@@ -80,7 +89,7 @@ export const RestaurantCard: React.FC<RestaurantCardProps> = ({ restaurant, onSe
         )}
       </div>
 
-      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4 relative z-[2]">
         <div>
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-medium text-gray-500">

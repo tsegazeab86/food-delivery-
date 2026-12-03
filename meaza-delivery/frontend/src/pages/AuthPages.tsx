@@ -45,6 +45,7 @@ const AuthSplitShell: React.FC<AuthSplitShellProps> = ({ mode, children }) => {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[#111827] via-[#111827]/75 to-[#111827]/45"
         />
+        <div aria-hidden="true" className="qb-bg-orbs" />
 
         <div className="relative z-10">
           <button
@@ -190,7 +191,7 @@ export const LoginPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-shadow"
+                className="qb-input-glow w-full min-h-[44px] pl-10 pr-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
               />
             </div>
           </div>
@@ -218,7 +219,7 @@ export const LoginPage: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full min-h-[44px] pl-10 pr-11 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316] transition-shadow"
+                className="qb-input-glow w-full min-h-[44px] pl-10 pr-11 rounded-xl border border-gray-300 text-sm focus:outline-none"
               />
               <button
                 type="button"
@@ -240,10 +241,10 @@ export const LoginPage: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full min-h-[46px] rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all duration-150 shadow-xs active:scale-[0.99] disabled:opacity-60"
+            className="qb-btn-shine qb-btn-gradient-slide qb-btn-3d-press qb-btn-arrow-slide w-full min-h-[46px] rounded-xl text-white text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60"
           >
             <span>{submitting ? t.auth.signingIn : t.auth.signInTab}</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 qb-arrow-icon" />
           </button>
         </form>
 
@@ -503,10 +504,10 @@ export const RegisterPage: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full min-h-[46px] rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all duration-150 shadow-xs active:scale-[0.99] disabled:opacity-60"
+            className="qb-btn-shine qb-btn-gradient-slide qb-btn-3d-press qb-btn-arrow-slide w-full min-h-[46px] rounded-xl text-white text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60"
           >
             <span>{submitting ? t.auth.creating : t.auth.registerTab}</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 qb-arrow-icon" />
           </button>
         </form>
       </div>
@@ -570,14 +571,14 @@ export const ForgotPasswordPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full min-h-[44px] pl-10 pr-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                className="qb-input-glow w-full min-h-[44px] pl-10 pr-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full min-h-[46px] rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold transition-colors"
+            className="qb-btn-shine qb-btn-gradient-slide qb-btn-3d-press w-full min-h-[46px] rounded-xl text-white text-sm font-semibold"
           >
             {t.auth.sendReset}
           </button>

@@ -125,7 +125,7 @@ export const OrdersPage: React.FC = () => {
             return (
               <article
                 key={order.id}
-                className="bg-white border border-gray-200/90 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs"
+                className="qb-card-lift bg-white border border-gray-200/90 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-gray-100">
                   <div>
@@ -155,8 +155,8 @@ export const OrdersPage: React.FC = () => {
                       return (
                         <div key={step} className="space-y-1">
                           <div
-                            className={`h-1.5 rounded-full transition-colors ${
-                              reached ? 'bg-[#F97316]' : 'bg-gray-200'
+                            className={`h-2 rounded-full transition-colors ${
+                              reached ? 'qb-progress-striped' : 'bg-gray-200'
                             }`}
                           />
                           <div

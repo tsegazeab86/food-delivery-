@@ -68,9 +68,9 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={() => setNotifOpen(true)}
               aria-label={t.nav.notifications}
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors whitespace-nowrap shrink-0 qb-icon-bounce-host"
             >
-              <Bell className="w-3.5 h-3.5 text-[#F97316]" />
+              <Bell className="w-3.5 h-3.5 text-[#F97316] qb-icon-bounce" />
               <span className="hidden sm:inline">{t.nav.notifications}</span>
               {unreadNotificationCount > 0 && (
                 <span className="font-mono tabular-nums text-[11px] bg-[#F97316] text-white px-1.5 rounded">
@@ -237,9 +237,9 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="min-h-[40px] px-3.5 sm:px-4 rounded-xl bg-[#111827] hover:bg-gray-800 text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-all duration-150 shadow-xs active:scale-[0.98]"
+              className="qb-btn-shine qb-btn-3d-press qb-icon-bounce-host min-h-[40px] px-3.5 sm:px-4 rounded-xl bg-[#111827] hover:bg-gray-800 text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap shrink-0"
             >
-              <ShoppingBag className="w-4 h-4 text-[#F97316]" />
+              <ShoppingBag className="w-4 h-4 text-[#F97316] qb-icon-bounce" />
               <span className="hidden sm:inline">{t.nav.cart}</span>
               <span className="font-mono tabular-nums text-xs bg-[#F97316] text-white px-1.5 py-0.5 rounded-md">
                 {cartCount}
