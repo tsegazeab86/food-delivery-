@@ -15,9 +15,9 @@ import {
   updateOrderStatusOnServer,
   verifyAccessToken,
   verifyPassword,
-} from './server/store';
-import type { OrderStatus, Restaurant, RiderProfile, UserRole } from './src/types/quickbite';
-import { calculateLoyaltyDiscountETB, getMaxRedeemablePoints } from './src/utils/loyalty';
+} from './store';
+import type { OrderStatus, Restaurant, RiderProfile, UserRole } from '../frontend/src/types/quickbite';
+import { calculateLoyaltyDiscountETB, getMaxRedeemablePoints } from '../frontend/src/utils/loyalty';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -694,6 +694,7 @@ async function startServer() {
 
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
+      configFile: path.resolve(__dirname, '../../vite.config.ts'),
       server: {
         middlewareMode: true,
         hmr: process.env.DISABLE_HMR !== 'true',
@@ -702,7 +703,7 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.resolve(__dirname, 'dist');
+    const distPath = path.resolve(__dirname, '../../dist');
     app.use(express.static(distPath));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));

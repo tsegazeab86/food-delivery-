@@ -18,11 +18,12 @@
     "jsx": "react-jsx",
     "paths": {
       "@/*": [
-        "./*"
+        "./meaza-delivery/frontend/*"
       ]
     },
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
+  "include": ["meaza-delivery/**/*", "vite.config.ts"],
   "exclude": ["dist"]
 }

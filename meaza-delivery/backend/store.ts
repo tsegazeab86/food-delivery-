@@ -18,7 +18,7 @@ import type {
   SupportInquiry,
   UserProfile,
   UserRole,
-} from '../src/types/quickbite';
+} from '../frontend/src/types/quickbite';
 import {
   SAMPLE_CATEGORIES,
   SAMPLE_LOYALTY_TRANSACTIONS,
@@ -31,12 +31,12 @@ import {
   SAMPLE_RIDERS,
   SAMPLE_SAVED_ADDRESSES,
   SAMPLE_USERS,
-} from '../src/data/sampleData';
+} from '../frontend/src/data/sampleData';
 import {
   calculateLoyaltyDiscountETB,
   calculatePointsEarned,
   getMaxRedeemablePoints,
-} from '../src/utils/loyalty';
+} from '../frontend/src/utils/loyalty';
 
 export interface StoredUser extends UserProfile {
   passwordHash: string;
