@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { AppProvider, useApp } from './context/AppContext';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { RouterProvider, useRouter } from './context/RouterContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { AboutPage } from './pages/AboutPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { ForgotPasswordPage, LoginPage, RegisterPage } from './pages/AuthPages';
@@ -40,14 +41,16 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-white flex items-center justify-center p-6">
-          <div className="max-w-md w-full border border-gray-200 rounded-xl p-8 text-center space-y-4">
-            <h1 className="text-xl font-bold text-[#111827]">ችግር ተፈጥሯል · Something went wrong</h1>
-            <p className="text-sm text-gray-600">{this.state.errorMessage}</p>
+        <div className="min-h-screen bg-white dark:bg-[#0D1117] flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-white dark:bg-[#171E2B] border border-gray-200 dark:border-white/10 rounded-xl p-8 text-center space-y-4">
+            <h1 className="text-xl font-bold text-[#111827] dark:text-[#F9FAFB]">
+              ችግር ተፈጥሯል · Something went wrong
+            </h1>
+            <p className="text-sm text-gray-600 dark:text-[#9CA3AF]">{this.state.errorMessage}</p>
             <button
               type="button"
               onClick={() => this.setState({ hasError: false, errorMessage: '' })}
-              className="min-h-[42px] px-5 rounded-lg bg-[#F97316] text-white text-sm font-semibold"
+              className="min-h-[42px] px-5 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold transition-colors"
             >
               እንደገና ሞክር · Reload View
             </button>
@@ -93,7 +96,7 @@ const AppShell: React.FC = () => {
   const isDashboard = path.startsWith('/dashboard/');
 
   return (
-    <div className="min-h-screen bg-white text-[#111827] flex flex-col">
+    <div className="min-h-screen bg-white dark:bg-[#0D1117] text-[#111827] dark:text-[#F9FAFB] flex flex-col transition-colors duration-200">
       {!isDashboard && <Navbar />}
 
       <div
@@ -113,7 +116,7 @@ const AppShell: React.FC = () => {
         <div
           role="status"
           aria-live="polite"
-          className="animate-modal-enter fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-[#111827] text-white text-xs sm:text-sm font-medium shadow-2xl border border-gray-800 max-w-sm flex items-center gap-3"
+          className="animate-modal-enter fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-[#111827] dark:bg-[#171E2B] text-white text-xs sm:text-sm font-medium shadow-2xl border border-gray-800 dark:border-white/15 max-w-sm flex items-center gap-3"
         >
           <CheckCircle2 className="w-4 h-4 text-[#F97316] shrink-0" />
           <span className="flex-1 leading-snug">{toast}</span>
@@ -136,13 +139,15 @@ const AppShell: React.FC = () => {
 export default function App() {
   return (
     <AppErrorBoundary>
-      <LanguageProvider>
-        <RouterProvider>
-          <AppProvider>
-            <AppShell />
-          </AppProvider>
-        </RouterProvider>
-      </LanguageProvider>
+      <ThemeProvider>
+        <LanguageProvider>
+          <RouterProvider>
+            <AppProvider>
+              <AppShell />
+            </AppProvider>
+          </RouterProvider>
+        </LanguageProvider>
+      </ThemeProvider>
     </AppErrorBoundary>
   );
 }

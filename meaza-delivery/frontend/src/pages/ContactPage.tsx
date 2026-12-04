@@ -58,46 +58,52 @@ export const ContactPage: React.FC = () => {
     <div className="space-y-12">
       <div>
         <p className="font-hand text-2xl text-[#F97316] leading-none">{t.contact.eyebrow}</p>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#111827] mt-1.5">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#111827] dark:text-[#F9FAFB] mt-1.5">
           {t.contact.title}
         </h1>
-        <p className="text-sm sm:text-base text-gray-600 mt-2 max-w-2xl leading-relaxed">
+        <p className="text-sm sm:text-base text-gray-600 dark:text-[#9CA3AF] mt-2 max-w-2xl leading-relaxed">
           {t.contact.subtitle}
         </p>
       </div>
 
       {/* Support Channel Cards */}
       <div className="qb-stagger grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="qb-card-stack qb-icon-bounce-host bg-white border border-gray-200/90 rounded-2xl p-6 space-y-2 shadow-xs">
-          <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#F97316] flex items-center justify-center">
+        <div className="qb-card-stack qb-icon-bounce-host bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-2xl p-6 space-y-2 shadow-xs">
+          <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-500/15 text-[#F97316] flex items-center justify-center">
             <Phone className="w-5 h-5 qb-icon-bounce" />
           </div>
-          <h2 className="font-display text-base font-bold text-[#111827] pt-1">
+          <h2 className="font-display text-base font-bold text-[#111827] dark:text-[#F9FAFB] pt-1">
             {t.contact.phoneTitle}
           </h2>
-          <div className="font-mono text-sm font-semibold text-[#111827]">+251 911 800 220</div>
-          <p className="text-xs text-gray-500">{t.contact.phoneHours}</p>
+          <div className="font-mono text-sm font-semibold text-[#111827] dark:text-[#FFF7ED]">
+            +251 911 800 220
+          </div>
+          <p className="text-xs text-gray-500 dark:text-[#9CA3AF]">{t.contact.phoneHours}</p>
         </div>
 
-        <div className="qb-card-stack qb-icon-bounce-host bg-white border border-gray-200/90 rounded-2xl p-6 space-y-2 shadow-xs">
-          <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#F97316] flex items-center justify-center">
+        <div className="qb-card-stack qb-icon-bounce-host bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-2xl p-6 space-y-2 shadow-xs">
+          <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-500/15 text-[#F97316] flex items-center justify-center">
             <Mail className="w-5 h-5 qb-icon-bounce" />
           </div>
-          <h2 className="font-display text-base font-bold text-[#111827] pt-1">
+          <h2 className="font-display text-base font-bold text-[#111827] dark:text-[#F9FAFB] pt-1">
             {t.contact.emailTitle}
           </h2>
-          <div className="font-mono text-sm font-semibold text-[#111827]">support@quickbite.et</div>
-          <p className="text-xs text-gray-500">{t.contact.emailHours}</p>
+          <div className="font-mono text-sm font-semibold text-[#111827] dark:text-[#FFF7ED]">
+            support@quickbite.et
+          </div>
+          <p className="text-xs text-gray-500 dark:text-[#9CA3AF]">{t.contact.emailHours}</p>
         </div>
 
-        <div className="qb-card-stack qb-icon-bounce-host bg-white border border-gray-200/90 rounded-2xl p-6 space-y-2 shadow-xs">
-          <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#F97316] flex items-center justify-center">
+        <div className="qb-card-stack qb-icon-bounce-host bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-2xl p-6 space-y-2 shadow-xs">
+          <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-500/15 text-[#F97316] flex items-center justify-center">
             <MapPin className="w-5 h-5 qb-icon-bounce" />
           </div>
-          <h2 className="font-display text-base font-bold text-[#111827] pt-1">
+          <h2 className="font-display text-base font-bold text-[#111827] dark:text-[#F9FAFB] pt-1">
             {t.contact.zonesTitle}
           </h2>
-          <p className="text-xs text-gray-600 leading-relaxed">{t.contact.zonesList}</p>
+          <p className="text-xs text-gray-600 dark:text-[#9CA3AF] leading-relaxed">
+            {t.contact.zonesList}
+          </p>
         </div>
       </div>
 
@@ -107,7 +113,7 @@ export const ContactPage: React.FC = () => {
         <section className="lg:col-span-7 space-y-4">
           <div>
             <p className="font-hand text-xl text-[#F97316] leading-none">{t.contact.faqEyebrow}</p>
-            <h2 className="font-display text-2xl font-bold text-[#111827] mt-1">
+            <h2 className="font-display text-2xl font-bold text-[#111827] dark:text-[#F9FAFB] mt-1">
               {t.contact.faqTitle}
             </h2>
           </div>
@@ -118,24 +124,24 @@ export const ContactPage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="bg-white border border-gray-200/90 rounded-2xl overflow-hidden shadow-xs"
+                  className="bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-2xl overflow-hidden shadow-xs"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full px-5 py-4 text-left flex items-center justify-between gap-4"
                   >
-                    <span className="font-display text-sm sm:text-base font-bold text-[#111827]">
+                    <span className="font-display text-sm sm:text-base font-bold text-[#111827] dark:text-[#F9FAFB]">
                       {lang === 'am' ? item.qAm : item.qEn}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-gray-500 shrink-0 transition-transform ${
+                      className={`w-4 h-4 text-gray-500 dark:text-[#9CA3AF] shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-4 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+                    <div className="px-5 pb-4 text-sm text-gray-600 dark:text-[#9CA3AF] leading-relaxed border-t border-gray-100 dark:border-white/10 pt-3">
                       {lang === 'am' ? item.aAm : item.aEn}
                     </div>
                   )}
@@ -146,24 +152,28 @@ export const ContactPage: React.FC = () => {
         </section>
 
         {/* Contact Support Form */}
-        <section className="lg:col-span-5 bg-white border border-gray-200/90 rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
+        <section className="lg:col-span-5 bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
           <div>
             <p className="font-hand text-xl text-[#F97316] leading-none">
               {t.contact.formEyebrow}
             </p>
-            <h2 className="font-display text-xl font-bold text-[#111827] mt-1">
+            <h2 className="font-display text-xl font-bold text-[#111827] dark:text-[#F9FAFB] mt-1">
               {t.contact.formTitle}
             </h2>
           </div>
 
           {sent ? (
-            <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3">
-              <h3 className="text-sm font-bold text-emerald-950">{t.contact.sentTitle}</h3>
-              <p className="text-xs text-emerald-800 leading-relaxed">{t.contact.sentBody}</p>
+            <div className="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 space-y-3">
+              <h3 className="text-sm font-bold text-emerald-950 dark:text-emerald-200">
+                {t.contact.sentTitle}
+              </h3>
+              <p className="text-xs text-emerald-800 dark:text-emerald-300 leading-relaxed">
+                {t.contact.sentBody}
+              </p>
               <button
                 type="button"
                 onClick={() => setSent(false)}
-                className="min-h-[40px] px-4 rounded-xl bg-[#111827] text-white text-xs font-semibold"
+                className="min-h-[40px] px-4 rounded-xl bg-[#111827] dark:bg-[#F97316] text-white text-xs font-semibold"
               >
                 {t.contact.sendAnother}
               </button>
@@ -171,7 +181,7 @@ export const ContactPage: React.FC = () => {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-3.5">
               <div>
-                <label htmlFor="sup-name" className="block text-xs font-semibold text-gray-700 mb-1">
+                <label htmlFor="sup-name" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                   {t.checkout.fullName}
                 </label>
                 <input
@@ -180,12 +190,12 @@ export const ContactPage: React.FC = () => {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="qb-input-glow w-full min-h-[42px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
+                  className="qb-input-glow w-full min-h-[42px] px-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="sup-email" className="block text-xs font-semibold text-gray-700 mb-1">
+                <label htmlFor="sup-email" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                   {t.auth.emailLabel}
                 </label>
                 <input
@@ -194,19 +204,19 @@ export const ContactPage: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="qb-input-glow w-full min-h-[42px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
+                  className="qb-input-glow w-full min-h-[42px] px-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="sup-topic" className="block text-xs font-semibold text-gray-700 mb-1">
+                <label htmlFor="sup-topic" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                   {t.contact.topicLabel}
                 </label>
                 <select
                   id="sup-topic"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="qb-input-glow w-full min-h-[42px] px-3.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none"
+                  className="qb-input-glow w-full min-h-[42px] px-3.5 rounded-xl border border-gray-300 dark:border-white/15 text-sm bg-white dark:bg-[#0D1117] text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                 >
                   <option value="Order Status">
                     {lang === 'am' ? 'የትዕዛዝ ሁኔታ' : 'Order Status'}
@@ -224,7 +234,7 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="sup-msg" className="block text-xs font-semibold text-gray-700 mb-1">
+                <label htmlFor="sup-msg" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                   {t.contact.messageLabel}
                 </label>
                 <textarea
@@ -234,7 +244,7 @@ export const ContactPage: React.FC = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.contact.messagePlaceholder}
-                  className="qb-input-glow w-full p-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
+                  className="qb-input-glow w-full p-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                 />
               </div>
 

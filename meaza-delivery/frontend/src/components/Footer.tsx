@@ -1,12 +1,15 @@
 import React from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useRouter } from '../context/RouterContext';
+import { useTheme } from '../context/ThemeContext';
 
 export const Footer: React.FC = () => {
   const { navigate } = useRouter();
   const { loginAsPreviewRole } = useApp();
   const { lang, setLang, t } = useLanguage();
+  const { isDark, toggleTheme } = useTheme();
 
   const openRoleDashboard = (role: 'owner' | 'rider' | 'admin', targetPath: string) => {
     loginAsPreviewRole(role);
@@ -14,13 +17,13 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#111827] text-gray-300 mt-16 border-t border-gray-800">
+    <footer className="bg-[#111827] dark:bg-[#090C12] text-gray-300 mt-16 border-t border-gray-800 dark:border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
           <div className="font-display text-2xl font-bold text-white tracking-tight">
             Quick<span className="text-[#F97316]">Bite</span>
           </div>
-          <p className="font-hand text-xl text-orange-300 mt-1.5">
+          <p className="font-hand text-xl text-[#D6A756] mt-1.5">
             {lang === 'am' ? 'በፍቅር እና በጥንቃቄ የሚደርስ' : 'Freshly plated & delivered with care'}
           </p>
           <p className="text-sm text-gray-400 mt-2.5 leading-relaxed">
@@ -28,24 +31,36 @@ export const Footer: React.FC = () => {
               ? 'ደንበኞችን፣ የአካባቢ ሬስቶራንቶችን፣ አድራሾችን እና የመድረክ አስተዳዳሪዎችን የሚያገናኝ ባለብዙ ሚና የምግብ አቅርቦት መድረክ።'
               : 'A multi-role food delivery platform connecting customers, local kitchens, delivery riders, and platform administrators.'}
           </p>
-          <div className="mt-4 inline-flex items-center gap-1 p-1 bg-gray-800 rounded-lg">
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-1 p-1 bg-gray-800 dark:bg-[#171E2B] rounded-lg border border-white/10">
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`px-2.5 py-1 rounded text-xs font-semibold transition-all duration-200 ${
+                  lang === 'en' ? 'bg-[#F97316] text-white' : 'text-gray-300 hover:text-white'
+                }`}
+              >
+                English
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('am')}
+                className={`px-2.5 py-1 rounded text-xs font-semibold transition-all duration-200 ${
+                  lang === 'am' ? 'bg-[#F97316] text-white' : 'text-gray-300 hover:text-white'
+                }`}
+              >
+                አማርኛ
+              </button>
+            </div>
+
             <button
               type="button"
-              onClick={() => setLang('en')}
-              className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
-                lang === 'en' ? 'bg-[#F97316] text-white' : 'text-gray-300 hover:text-white'
-              }`}
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="px-2.5 py-1.5 rounded-lg bg-gray-800 dark:bg-[#171E2B] border border-white/10 text-xs font-semibold text-gray-200 hover:text-[#F97316] inline-flex items-center gap-1.5 transition-colors duration-200"
             >
-              English
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('am')}
-              className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
-                lang === 'am' ? 'bg-[#F97316] text-white' : 'text-gray-300 hover:text-white'
-              }`}
-            >
-              አማርኛ
+              {isDark ? <Sun className="w-3.5 h-3.5 text-[#D6A756]" /> : <Moon className="w-3.5 h-3.5" />}
+              <span>{isDark ? (lang === 'am' ? 'ብርሃን' : 'Light') : (lang === 'am' ? 'ጨለማ' : 'Dark')}</span>
             </button>
           </div>
         </div>
@@ -59,7 +74,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/restaurants')}
-                className="hover:text-[#F97316] transition-colors"
+                className="qb-footer-link"
               >
                 {t.nav.restaurants}
               </button>
@@ -68,7 +83,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/deals')}
-                className="hover:text-[#F97316] transition-colors"
+                className="qb-footer-link"
               >
                 {t.nav.deals}
               </button>
@@ -77,7 +92,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/cart')}
-                className="hover:text-[#F97316] transition-colors"
+                className="qb-footer-link"
               >
                 {t.cart.title}
               </button>
@@ -86,7 +101,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/orders')}
-                className="hover:text-[#F97316] transition-colors"
+                className="qb-footer-link"
               >
                 {t.nav.orders}
               </button>
@@ -95,7 +110,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/profile')}
-                className="hover:text-[#F97316] transition-colors"
+                className="qb-footer-link"
               >
                 {t.nav.profile}
               </button>
@@ -112,7 +127,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/about')}
-                className="qb-nav-link hover:text-[#F97316] transition-colors py-0.5"
+                className="qb-footer-link"
               >
                 {t.nav.about}
               </button>
@@ -121,7 +136,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/partner')}
-                className="hover:text-[#F97316] transition-colors"
+                className="qb-footer-link"
               >
                 {t.nav.partner}
               </button>
@@ -130,7 +145,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/contact')}
-                className="hover:text-[#F97316] transition-colors"
+                className="qb-footer-link"
               >
                 {t.nav.contact}
               </button>
@@ -139,7 +154,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openRoleDashboard('owner', '/dashboard/owner')}
-                className="hover:text-[#F97316] transition-colors"
+                className="qb-footer-link"
               >
                 {t.dashboards.ownerRole}
               </button>
@@ -148,7 +163,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openRoleDashboard('rider', '/dashboard/rider')}
-                className="hover:text-[#F97316] transition-colors"
+                className="qb-footer-link"
               >
                 {t.dashboards.riderRole}
               </button>
@@ -157,7 +172,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openRoleDashboard('admin', '/dashboard/admin')}
-                className="hover:text-[#F97316] transition-colors"
+                className="qb-footer-link"
               >
                 {t.dashboards.adminRole}
               </button>

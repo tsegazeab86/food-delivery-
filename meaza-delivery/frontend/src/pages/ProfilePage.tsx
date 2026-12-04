@@ -46,29 +46,29 @@ export const ProfilePage: React.FC = () => {
 
   if (!session) {
     return (
-      <div className="max-w-md mx-auto my-12 bg-white border border-gray-200/90 rounded-3xl p-8 text-center shadow-sm space-y-4">
-        <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#F97316] flex items-center justify-center mx-auto">
+      <div className="max-w-md mx-auto my-12 bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-3xl p-8 text-center shadow-sm space-y-4">
+        <div className="w-12 h-12 rounded-2xl bg-orange-50 dark:bg-orange-500/15 text-[#F97316] flex items-center justify-center mx-auto">
           <User className="w-6 h-6" />
         </div>
         <div>
           <p className="font-hand text-xl text-[#F97316] leading-none">{t.profile.signInEyebrow}</p>
-          <h1 className="font-display text-xl font-bold text-[#111827] mt-1">
+          <h1 className="font-display text-xl font-bold text-[#111827] dark:text-[#F9FAFB] mt-1">
             {t.profile.signInTitle}
           </h1>
         </div>
-        <p className="text-sm text-gray-600">{t.profile.signInSub}</p>
+        <p className="text-sm text-gray-600 dark:text-[#9CA3AF]">{t.profile.signInSub}</p>
         <div className="flex gap-2.5 pt-2">
           <button
             type="button"
             onClick={() => navigate('/login')}
-            className="flex-1 min-h-[44px] rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold transition-colors"
+            className="qb-btn-shine flex-1 min-h-[44px] rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold transition-colors"
           >
             {t.nav.login}
           </button>
           <button
             type="button"
             onClick={() => loginAsPreviewRole('customer')}
-            className="flex-1 min-h-[44px] rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+            className="flex-1 min-h-[44px] rounded-xl border border-gray-200 dark:border-white/15 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
           >
             {t.profile.previewCustomer}
           </button>
@@ -115,12 +115,12 @@ export const ProfilePage: React.FC = () => {
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="font-hand text-xl text-[#F97316] leading-none">{t.profile.eyebrow}</p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#111827] mt-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#111827] dark:text-[#F9FAFB] mt-1">
             {t.profile.title}
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-gray-500 dark:text-[#9CA3AF] mt-1">
             {t.profile.roleLabel}:{' '}
-            <span className="font-semibold text-[#111827] capitalize">
+            <span className="font-semibold text-[#111827] dark:text-[#FFF7ED] capitalize">
               {formatRole(session.user.role)}
             </span>
           </p>
@@ -131,7 +131,7 @@ export const ProfilePage: React.FC = () => {
             logout();
             navigate('/');
           }}
-          className="min-h-[40px] px-4 rounded-xl border border-gray-200 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors"
+          className="min-h-[40px] px-4 rounded-xl border border-gray-200 dark:border-white/15 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
         >
           {t.nav.signOut}
         </button>
@@ -140,11 +140,11 @@ export const ProfilePage: React.FC = () => {
       {/* Account Info Form */}
       <form
         onSubmit={handleSave}
-        className="bg-white border border-gray-200/90 rounded-2xl p-6 space-y-4 shadow-xs"
+        className="bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-2xl p-6 space-y-4 shadow-xs"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="prof-name" className="block text-xs font-semibold text-gray-700 mb-1.5">
+            <label htmlFor="prof-name" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
               {t.profile.fullName}
             </label>
             <input
@@ -153,12 +153,12 @@ export const ProfilePage: React.FC = () => {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+              className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-lg border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="prof-email" className="block text-xs font-semibold text-gray-700 mb-1.5">
+            <label htmlFor="prof-email" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
               {t.profile.email}
             </label>
             <input
@@ -166,12 +166,12 @@ export const ProfilePage: React.FC = () => {
               type="email"
               disabled
               value={session.user.email}
-              className="w-full min-h-[44px] px-3.5 rounded-lg border border-gray-200 bg-gray-50 text-sm text-gray-500"
+              className="w-full min-h-[44px] px-3.5 rounded-lg border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0D1117]/60 text-sm text-gray-500 dark:text-[#9CA3AF]"
             />
           </div>
 
           <div>
-            <label htmlFor="prof-phone" className="block text-xs font-semibold text-gray-700 mb-1.5">
+            <label htmlFor="prof-phone" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
               {t.profile.phone}
             </label>
             <input
@@ -179,12 +179,12 @@ export const ProfilePage: React.FC = () => {
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+              className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-lg border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="prof-addr" className="block text-xs font-semibold text-gray-700 mb-1.5">
+            <label htmlFor="prof-addr" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
               {t.profile.defaultAddress}
             </label>
             <input
@@ -192,20 +192,20 @@ export const ProfilePage: React.FC = () => {
               type="text"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+              className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-lg border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
             />
           </div>
         </div>
 
         {error && (
-          <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+          <div className="p-3 rounded-lg bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/30 text-xs text-red-700 dark:text-red-300">
             {error}
           </div>
         )}
 
         <button
           type="submit"
-          className="min-h-[44px] px-6 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold transition-colors"
+          className="qb-btn-shine qb-btn-gradient-slide min-h-[44px] px-6 rounded-lg text-white text-sm font-semibold"
         >
           {t.profile.saveProfile}
         </button>
@@ -215,12 +215,12 @@ export const ProfilePage: React.FC = () => {
       <LoyaltyPointsSystem variant="tracker" />
 
       {/* Saved Delivery Addresses */}
-      <section className="bg-white border border-gray-200/90 rounded-2xl p-6 space-y-5 shadow-xs">
+      <section className="bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-2xl p-6 space-y-5 shadow-xs">
         <div>
           <p className="font-hand text-lg text-[#F97316] leading-none">
             {t.profile.addressesEyebrow}
           </p>
-          <h2 className="font-display text-xl font-bold text-[#111827] mt-1">
+          <h2 className="font-display text-xl font-bold text-[#111827] dark:text-[#F9FAFB] mt-1">
             {t.profile.addressesTitle}
           </h2>
         </div>
@@ -229,24 +229,28 @@ export const ProfilePage: React.FC = () => {
           {savedAddresses.map((addr) => (
             <div
               key={addr.id}
-              className="p-4 rounded-xl border border-gray-200 flex flex-wrap items-center justify-between gap-3"
+              className="p-4 rounded-xl border border-gray-200 dark:border-white/10 dark:bg-[#0D1117]/50 flex flex-wrap items-center justify-between gap-3"
             >
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-display text-sm font-bold text-[#111827]">
+                    <span className="font-display text-sm font-bold text-[#111827] dark:text-[#F9FAFB]">
                       {addr.customLabel || formatAddressLabel(addr.label)}
                     </span>
                     {addr.isDefault && (
-                      <span className="text-[11px] font-semibold text-emerald-700">
+                      <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                         · {t.profile.defaultBadge}
                       </span>
                     )}
                   </div>
-                  <div className="text-xs text-gray-600 mt-0.5">{addr.street}</div>
+                  <div className="text-xs text-gray-600 dark:text-[#9CA3AF] mt-0.5">
+                    {addr.street}
+                  </div>
                   {addr.instructions && (
-                    <div className="text-[11px] text-gray-400 mt-0.5">{addr.instructions}</div>
+                    <div className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">
+                      {addr.instructions}
+                    </div>
                   )}
                 </div>
               </div>
@@ -256,7 +260,7 @@ export const ProfilePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setDefaultAddress(addr.id)}
-                    className="min-h-[34px] px-3 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                    className="min-h-[34px] px-3 rounded-lg border border-gray-200 dark:border-white/15 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/5"
                   >
                     {t.profile.setDefault}
                   </button>
@@ -265,7 +269,7 @@ export const ProfilePage: React.FC = () => {
                   type="button"
                   onClick={() => deleteSavedAddress(addr.id)}
                   aria-label={t.common.delete}
-                  className="min-w-[34px] min-h-[34px] rounded-lg border border-gray-200 text-gray-400 hover:text-red-600 flex items-center justify-center"
+                  className="min-w-[34px] min-h-[34px] rounded-lg border border-gray-200 dark:border-white/15 text-gray-400 hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -274,8 +278,8 @@ export const ProfilePage: React.FC = () => {
           ))}
         </div>
 
-        <form onSubmit={handleAddAddress} className="pt-4 border-t border-gray-100 space-y-3">
-          <h3 className="text-xs font-bold text-[#111827] uppercase tracking-wide">
+        <form onSubmit={handleAddAddress} className="pt-4 border-t border-gray-100 dark:border-white/10 space-y-3">
+          <h3 className="text-xs font-bold text-[#111827] dark:text-[#F9FAFB] uppercase tracking-wide">
             {t.profile.addAddressTitle}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -283,7 +287,7 @@ export const ProfilePage: React.FC = () => {
               value={newLabel}
               onChange={(e) => setNewLabel(e.target.value as AddressLabel)}
               aria-label={t.profile.addressLabel}
-              className="min-h-[42px] px-3 rounded-lg border border-gray-300 text-sm bg-white"
+              className="min-h-[42px] px-3 rounded-lg border border-gray-300 dark:border-white/15 text-sm bg-white dark:bg-[#0D1117] text-[#111827] dark:text-[#F9FAFB]"
             >
               {(['Home', 'Work', 'Campus', 'Other'] as AddressLabel[]).map((lbl) => (
                 <option key={lbl} value={lbl}>
@@ -297,7 +301,7 @@ export const ProfilePage: React.FC = () => {
               value={newStreet}
               onChange={(e) => setNewStreet(e.target.value)}
               placeholder={t.profile.streetPlaceholder}
-              className="sm:col-span-2 min-h-[42px] px-3.5 rounded-lg border border-gray-300 text-sm"
+              className="qb-input-glow sm:col-span-2 min-h-[42px] px-3.5 rounded-lg border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
             />
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
@@ -306,11 +310,11 @@ export const ProfilePage: React.FC = () => {
               value={newNote}
               onChange={(e) => setNewNote(e.target.value)}
               placeholder={t.profile.noteLabel}
-              className="flex-1 min-h-[42px] px-3.5 rounded-lg border border-gray-300 text-sm"
+              className="qb-input-glow flex-1 min-h-[42px] px-3.5 rounded-lg border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
             />
             <button
               type="submit"
-              className="min-h-[42px] px-4 rounded-lg bg-[#111827] hover:bg-gray-800 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+              className="min-h-[42px] px-4 rounded-lg bg-[#111827] dark:bg-[#F97316] hover:bg-gray-800 dark:hover:bg-[#EA580C] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
             >
               <Plus className="w-4 h-4" />
               <span>{t.profile.addAddressBtn}</span>
@@ -320,38 +324,40 @@ export const ProfilePage: React.FC = () => {
       </section>
 
       {/* Saved Favorites */}
-      <section className="bg-white border border-gray-200/90 rounded-2xl p-6 space-y-5 shadow-xs">
+      <section className="bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-2xl p-6 space-y-5 shadow-xs">
         <div>
           <p className="font-hand text-lg text-[#F97316] leading-none">
             {t.profile.favoritesEyebrow}
           </p>
-          <h2 className="font-display text-xl font-bold text-[#111827] mt-1">
+          <h2 className="font-display text-xl font-bold text-[#111827] dark:text-[#F9FAFB] mt-1">
             {t.profile.favoritesTitle}
           </h2>
         </div>
 
         {favRestaurants.length === 0 && favDishes.length === 0 ? (
-          <p className="text-sm text-gray-500">{t.profile.noFavorites}</p>
+          <p className="text-sm text-gray-500 dark:text-[#9CA3AF]">{t.profile.noFavorites}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2.5">
-              <h3 className="text-xs font-bold uppercase tracking-wide text-gray-500">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-[#9CA3AF]">
                 {t.profile.favRestaurants} ({favRestaurants.length})
               </h3>
               {favRestaurants.map((r) => (
                 <div
                   key={r.id}
-                  className="p-3 rounded-xl border border-gray-200 flex items-center justify-between gap-2"
+                  className="p-3 rounded-xl border border-gray-200 dark:border-white/10 dark:bg-[#0D1117]/50 flex items-center justify-between gap-2"
                 >
                   <button
                     type="button"
                     onClick={() => navigate(`/restaurants/${r.id}`)}
                     className="text-left min-w-0"
                   >
-                    <div className="text-sm font-bold text-[#111827] truncate hover:text-[#F97316]">
+                    <div className="text-sm font-bold text-[#111827] dark:text-[#F9FAFB] truncate hover:text-[#F97316]">
                       {getName(r)}
                     </div>
-                    <div className="text-xs text-gray-500 truncate">{getAddress(r)}</div>
+                    <div className="text-xs text-gray-500 dark:text-[#9CA3AF] truncate">
+                      {getAddress(r)}
+                    </div>
                   </button>
                   <button
                     type="button"
@@ -366,7 +372,7 @@ export const ProfilePage: React.FC = () => {
             </div>
 
             <div className="space-y-2.5">
-              <h3 className="text-xs font-bold uppercase tracking-wide text-gray-500">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-[#9CA3AF]">
                 {t.profile.favDishes} ({favDishes.length})
               </h3>
               {favDishes.map((dish) => {
@@ -374,11 +380,13 @@ export const ProfilePage: React.FC = () => {
                 return (
                   <div
                     key={dish.id}
-                    className="p-3 rounded-xl border border-gray-200 flex items-center justify-between gap-2"
+                    className="p-3 rounded-xl border border-gray-200 dark:border-white/10 dark:bg-[#0D1117]/50 flex items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <div className="text-sm font-bold text-[#111827] truncate">{getName(dish)}</div>
-                      <div className="text-xs font-mono text-gray-600 tabular-nums">
+                      <div className="text-sm font-bold text-[#111827] dark:text-[#F9FAFB] truncate">
+                        {getName(dish)}
+                      </div>
+                      <div className="text-xs font-mono text-gray-600 dark:text-[#9CA3AF] tabular-nums">
                         {formatETB(dish.price)}
                       </div>
                     </div>
@@ -413,12 +421,12 @@ export const ProfilePage: React.FC = () => {
       </section>
 
       {/* Role Dashboard Preview Switcher */}
-      <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 space-y-3">
-        <div className="flex items-center gap-2 text-sm font-bold text-[#111827]">
+      <div className="bg-gray-50 dark:bg-[#171E2B] border border-gray-200 dark:border-white/10 rounded-xl p-5 space-y-3">
+        <div className="flex items-center gap-2 text-sm font-bold text-[#111827] dark:text-[#F9FAFB]">
           <ShieldCheck className="w-4 h-4 text-[#F97316]" />
           <span>{t.profile.switchRoleTitle}</span>
         </div>
-        <p className="text-xs text-gray-600">{t.profile.switchRoleSub}</p>
+        <p className="text-xs text-gray-600 dark:text-[#9CA3AF]">{t.profile.switchRoleSub}</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {(
             [
@@ -437,8 +445,8 @@ export const ProfilePage: React.FC = () => {
               }}
               className={`min-h-[40px] px-3 rounded-lg text-xs font-semibold border transition-colors ${
                 session.user.role === r.role
-                  ? 'bg-[#111827] text-white border-[#111827]'
-                  : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-100'
+                  ? 'bg-[#111827] dark:bg-[#F97316] text-white border-[#111827] dark:border-[#F97316]'
+                  : 'bg-white dark:bg-[#0D1117] text-gray-700 dark:text-gray-200 border-gray-200 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5'
               }`}
             >
               {r.label}

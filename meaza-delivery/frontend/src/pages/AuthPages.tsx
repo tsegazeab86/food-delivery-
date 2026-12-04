@@ -30,8 +30,8 @@ const AuthSplitShell: React.FC<AuthSplitShellProps> = ({ mode, children }) => {
   const isLogin = mode === 'login';
 
   return (
-    <div className="max-w-4xl mx-auto my-6 sm:my-10 bg-white border border-gray-200/90 rounded-3xl overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 items-stretch">
-      <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-[540px] bg-[#111827] text-white flex flex-col justify-between p-7 sm:p-8 overflow-hidden">
+    <div className="max-w-4xl mx-auto my-6 sm:my-10 bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-3xl overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-[540px] bg-[#111827] dark:bg-[#0D1117] text-white flex flex-col justify-between p-7 sm:p-8 overflow-hidden">
         <SafeImage
           src={
             isLogin
@@ -85,14 +85,14 @@ const AuthSplitShell: React.FC<AuthSplitShellProps> = ({ mode, children }) => {
       </div>
 
       <div className="lg:col-span-7 p-6 sm:p-9 lg:p-10 flex flex-col justify-center">
-        <div className="flex items-center p-1 bg-gray-100 rounded-xl mb-6">
+        <div className="flex items-center p-1 bg-gray-100 dark:bg-[#0D1117] border border-transparent dark:border-white/10 rounded-xl mb-6">
           <button
             type="button"
             onClick={() => navigate('/login')}
-            className={`flex-1 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150 ${
+            className={`flex-1 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 ${
               isLogin
-                ? 'bg-white text-[#111827] shadow-xs'
-                : 'text-gray-600 hover:text-[#111827]'
+                ? 'bg-white dark:bg-[#F97316] text-[#111827] dark:text-white shadow-xs'
+                : 'text-gray-600 dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white'
             }`}
           >
             {t.auth.signInTab}
@@ -100,10 +100,10 @@ const AuthSplitShell: React.FC<AuthSplitShellProps> = ({ mode, children }) => {
           <button
             type="button"
             onClick={() => navigate('/register')}
-            className={`flex-1 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150 ${
+            className={`flex-1 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 ${
               !isLogin
-                ? 'bg-white text-[#111827] shadow-xs'
-                : 'text-gray-600 hover:text-[#111827]'
+                ? 'bg-white dark:bg-[#F97316] text-[#111827] dark:text-white shadow-xs'
+                : 'text-gray-600 dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white'
             }`}
           >
             {t.auth.registerTab}
@@ -172,17 +172,19 @@ export const LoginPage: React.FC = () => {
     <AuthSplitShell mode="login">
       <div className="space-y-5">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#111827]">{t.auth.signInTitle}</h1>
-          <p className="text-sm text-gray-500 mt-1">{t.auth.signInSub}</p>
+          <h1 className="font-display text-2xl font-bold text-[#111827] dark:text-[#F9FAFB]">
+            {t.auth.signInTitle}
+          </h1>
+          <p className="text-sm text-gray-500 dark:text-[#9CA3AF] mt-1">{t.auth.signInSub}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="login-email" className="block text-xs font-semibold text-gray-700 mb-1.5">
+            <label htmlFor="login-email" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
               {t.auth.emailLabel}
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Mail className="w-4 h-4 text-gray-400 dark:text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="login-email"
                 type="email"
@@ -191,14 +193,14 @@ export const LoginPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="qb-input-glow w-full min-h-[44px] pl-10 pr-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
+                className="qb-input-glow w-full min-h-[44px] pl-10 pr-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="login-pw" className="text-xs font-semibold text-gray-700">
+              <label htmlFor="login-pw" className="text-xs font-semibold text-gray-700 dark:text-gray-300">
                 {t.auth.passwordLabel}
               </label>
               <button
@@ -210,7 +212,7 @@ export const LoginPage: React.FC = () => {
               </button>
             </div>
             <div className="relative">
-              <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Lock className="w-4 h-4 text-gray-400 dark:text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="login-pw"
                 type={showPassword ? 'text' : 'password'}
@@ -219,13 +221,13 @@ export const LoginPage: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="qb-input-glow w-full min-h-[44px] pl-10 pr-11 rounded-xl border border-gray-300 text-sm focus:outline-none"
+                className="qb-input-glow w-full min-h-[44px] pl-10 pr-11 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((s) => !s)}
                 aria-label="Toggle password visibility"
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-gray-400 hover:text-gray-700"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-gray-400 hover:text-gray-700 dark:hover:text-white"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -233,7 +235,7 @@ export const LoginPage: React.FC = () => {
           </div>
 
           {error && (
-            <div className="p-3 rounded-xl bg-orange-50 border border-orange-200 text-xs text-orange-900">
+            <div className="p-3 rounded-xl bg-orange-50 dark:bg-orange-500/10 border border-orange-200 dark:border-orange-500/30 text-xs text-orange-900 dark:text-orange-200">
               {error}
             </div>
           )}
@@ -248,9 +250,11 @@ export const LoginPage: React.FC = () => {
           </button>
         </form>
 
-        <div className="pt-4 border-t border-gray-200 space-y-2.5">
+        <div className="pt-4 border-t border-gray-200 dark:border-white/10 space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-gray-500">{t.auth.quickRoles}</span>
+            <span className="text-xs font-semibold text-gray-500 dark:text-[#9CA3AF]">
+              {t.auth.quickRoles}
+            </span>
             <span className="font-hand text-base text-[#F97316]">{t.auth.tryPortal}</span>
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -266,7 +270,7 @@ export const LoginPage: React.FC = () => {
                 key={r.role}
                 type="button"
                 onClick={() => enterPreview(r.role, r.path)}
-                className="min-h-[40px] px-3 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700 hover:border-[#F97316] hover:text-[#111827] hover:bg-orange-50/40 transition-colors"
+                className="min-h-[40px] px-3 rounded-xl border border-gray-200 dark:border-white/15 bg-white dark:bg-[#0D1117] text-xs font-semibold text-gray-700 dark:text-gray-200 hover:border-[#F97316] hover:text-[#111827] dark:hover:text-white hover:bg-orange-50/40 dark:hover:bg-orange-500/10 transition-colors"
               >
                 {r.label}
               </button>
@@ -363,18 +367,20 @@ export const RegisterPage: React.FC = () => {
     <AuthSplitShell mode="register">
       <div className="space-y-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#111827]">{t.auth.createTitle}</h1>
-          <p className="text-sm text-gray-500 mt-1">{t.auth.createSub}</p>
+          <h1 className="font-display text-2xl font-bold text-[#111827] dark:text-[#F9FAFB]">
+            {t.auth.createTitle}
+          </h1>
+          <p className="text-sm text-gray-500 dark:text-[#9CA3AF] mt-1">{t.auth.createSub}</p>
         </div>
 
         <form onSubmit={handleRegister} className="space-y-3.5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="reg-name" className="block text-xs font-semibold text-gray-700 mb-1">
+              <label htmlFor="reg-name" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                 {t.auth.fullName}
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <User className="w-4 h-4 text-gray-400 dark:text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="reg-name"
                   type="text"
@@ -382,17 +388,17 @@ export const RegisterPage: React.FC = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={lang === 'am' ? 'አበበ ከበደ' : 'Abebe Kebede'}
-                  className="w-full min-h-[42px] pl-9 pr-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                  className="qb-input-glow w-full min-h-[42px] pl-9 pr-3 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="reg-phone" className="block text-xs font-semibold text-gray-700 mb-1">
+              <label htmlFor="reg-phone" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                 {t.auth.phone}
               </label>
               <div className="relative">
-                <Phone className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Phone className="w-4 h-4 text-gray-400 dark:text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="reg-phone"
                   type="tel"
@@ -400,18 +406,18 @@ export const RegisterPage: React.FC = () => {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+251 911 234 567"
-                  className="w-full min-h-[42px] pl-9 pr-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                  className="qb-input-glow w-full min-h-[42px] pl-9 pr-3 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
           <div>
-            <label htmlFor="reg-email" className="block text-xs font-semibold text-gray-700 mb-1">
+            <label htmlFor="reg-email" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
               {t.auth.emailLabel}
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Mail className="w-4 h-4 text-gray-400 dark:text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="reg-email"
                 type="email"
@@ -419,17 +425,17 @@ export const RegisterPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full min-h-[42px] pl-10 pr-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                className="qb-input-glow w-full min-h-[42px] pl-10 pr-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="reg-addr" className="block text-xs font-semibold text-gray-700 mb-1">
+            <label htmlFor="reg-addr" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
               {t.auth.address}
             </label>
             <div className="relative">
-              <MapPin className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <MapPin className="w-4 h-4 text-gray-400 dark:text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="reg-addr"
                 type="text"
@@ -437,18 +443,18 @@ export const RegisterPage: React.FC = () => {
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder={lang === 'am' ? 'ቦሌ / ፒያሳ / እንጅባራ ማዕከል' : 'Bole / Piazza / Injibara Center'}
-                className="w-full min-h-[42px] pl-10 pr-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                className="qb-input-glow w-full min-h-[42px] pl-10 pr-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="reg-pw" className="block text-xs font-semibold text-gray-700 mb-1">
+              <label htmlFor="reg-pw" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                 {t.auth.passwordMin}
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="w-4 h-4 text-gray-400 dark:text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="reg-pw"
                   type={showPassword ? 'text' : 'password'}
@@ -457,13 +463,13 @@ export const RegisterPage: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full min-h-[42px] pl-9 pr-9 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                  className="qb-input-glow w-full min-h-[42px] pl-9 pr-9 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
                   aria-label="Toggle password visibility"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-700"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-700 dark:hover:text-white"
                 >
                   {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 </button>
@@ -471,11 +477,11 @@ export const RegisterPage: React.FC = () => {
             </div>
 
             <div>
-              <label htmlFor="reg-pw2" className="block text-xs font-semibold text-gray-700 mb-1">
+              <label htmlFor="reg-pw2" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                 {t.auth.confirmPassword}
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="w-4 h-4 text-gray-400 dark:text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="reg-pw2"
                   type={showPassword ? 'text' : 'password'}
@@ -484,19 +490,19 @@ export const RegisterPage: React.FC = () => {
                   value={confirmPw}
                   onChange={(e) => setConfirmPw(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full min-h-[42px] pl-9 pr-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                  className="qb-input-glow w-full min-h-[42px] pl-9 pr-3 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
           {error && (
-            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+            <div className="p-3 rounded-xl bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/30 text-xs text-red-700 dark:text-red-300">
               {error}
             </div>
           )}
 
-          <div className="p-3 rounded-xl bg-gray-50 border border-gray-200 flex items-start gap-2 text-xs text-gray-600">
+          <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#0D1117] border border-gray-200 dark:border-white/10 flex items-start gap-2 text-xs text-gray-600 dark:text-[#9CA3AF]">
             <Info className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
             <span>{t.auth.securityNote}</span>
           </div>
@@ -529,19 +535,21 @@ export const ForgotPasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto my-10 bg-white border border-gray-200/90 rounded-3xl p-7 sm:p-9 shadow-lg space-y-5">
-      <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#F97316] flex items-center justify-center">
+    <div className="max-w-md mx-auto my-10 bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-3xl p-7 sm:p-9 shadow-lg space-y-5">
+      <div className="w-12 h-12 rounded-2xl bg-orange-50 dark:bg-orange-500/15 text-[#F97316] flex items-center justify-center">
         <KeyRound className="w-6 h-6" />
       </div>
 
       <div>
         <p className="font-hand text-2xl text-[#F97316] leading-none">{t.auth.recoveryEyebrow}</p>
-        <h1 className="font-display text-2xl font-bold text-[#111827] mt-1">{t.auth.resetTitle}</h1>
-        <p className="text-sm text-gray-500 mt-1">{t.auth.resetSub}</p>
+        <h1 className="font-display text-2xl font-bold text-[#111827] dark:text-[#F9FAFB] mt-1">
+          {t.auth.resetTitle}
+        </h1>
+        <p className="text-sm text-gray-500 dark:text-[#9CA3AF] mt-1">{t.auth.resetSub}</p>
       </div>
 
       {submitted ? (
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900 space-y-2.5">
+        <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-sm text-emerald-900 dark:text-emerald-200 space-y-2.5">
           <p className="font-semibold">{t.auth.resetPreparedTitle}</p>
           <p className="text-xs leading-relaxed">
             {lang === 'am'
@@ -551,7 +559,7 @@ export const ForgotPasswordPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/login')}
-            className="mt-2 min-h-[42px] px-4 rounded-xl bg-[#111827] text-white text-xs font-semibold"
+            className="mt-2 min-h-[42px] px-4 rounded-xl bg-[#111827] dark:bg-[#F97316] text-white text-xs font-semibold"
           >
             {t.auth.returnToLogin}
           </button>
@@ -559,11 +567,11 @@ export const ForgotPasswordPage: React.FC = () => {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="fp-email" className="block text-xs font-semibold text-gray-700 mb-1.5">
+            <label htmlFor="fp-email" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
               {t.auth.emailLabel}
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Mail className="w-4 h-4 text-gray-400 dark:text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="fp-email"
                 type="email"
@@ -571,7 +579,7 @@ export const ForgotPasswordPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="qb-input-glow w-full min-h-[44px] pl-10 pr-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
+                className="qb-input-glow w-full min-h-[44px] pl-10 pr-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
               />
             </div>
           </div>
@@ -586,7 +594,7 @@ export const ForgotPasswordPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/login')}
-            className="w-full text-xs font-medium text-gray-500 hover:text-[#111827]"
+            className="w-full text-xs font-medium text-gray-500 dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white"
           >
             {t.auth.backToLogin}
           </button>

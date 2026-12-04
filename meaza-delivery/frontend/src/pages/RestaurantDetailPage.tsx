@@ -75,8 +75,8 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
 
   if (!restaurant) {
     return (
-      <div className="bg-white border border-gray-200 rounded-xl p-10 text-center max-w-md mx-auto my-8">
-        <h1 className="text-lg font-bold text-[#111827]">{t.detail.notFound}</h1>
+      <div className="bg-white dark:bg-[#171E2B] border border-gray-200 dark:border-white/10 rounded-xl p-10 text-center max-w-md mx-auto my-8">
+        <h1 className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">{t.detail.notFound}</h1>
         <button
           type="button"
           onClick={() => navigate('/restaurants')}
@@ -118,15 +118,15 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
       <button
         type="button"
         onClick={() => navigate('/restaurants')}
-        className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-[#111827]"
+        className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>{t.detail.backToAll}</span>
       </button>
 
       {/* Restaurant Overview Card */}
-      <section className="bg-white border border-gray-200/90 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs">
-        <div className="lg:col-span-5 min-h-[240px] bg-gray-100">
+      <section className="bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs">
+        <div className="lg:col-span-5 min-h-[240px] bg-gray-100 dark:bg-[#0D1117]">
           <SafeImage
             src={restaurant.image}
             alt={getName(restaurant)}
@@ -136,26 +136,33 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
         <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between gap-4 text-xs">
-              <span className="font-semibold text-gray-500">
+              <span className="font-semibold text-gray-500 dark:text-[#9CA3AF]">
                 {formatCategory(restaurant.category)}
               </span>
               <div className="flex items-center gap-3">
                 <span
-                  className={`font-semibold ${
-                    restaurant.isOpen ? 'text-emerald-700' : 'text-red-600'
+                  className={`font-semibold inline-flex items-center gap-1.5 ${
+                    restaurant.isOpen
+                      ? 'text-emerald-700 dark:text-emerald-400'
+                      : 'text-red-600 dark:text-red-400'
                   }`}
                 >
-                  {restaurant.isOpen ? t.common.openForDelivery : t.common.currentlyClosedLabel}
+                  {restaurant.isOpen && (
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+                  )}
+                  <span>
+                    {restaurant.isOpen ? t.common.openForDelivery : t.common.currentlyClosedLabel}
+                  </span>
                 </span>
                 <button
                   type="button"
                   onClick={() => toggleFavoriteRestaurant(restaurant.id)}
                   aria-label={isFav ? t.detail.removeFavorite : t.detail.saveFavorite}
-                  className="min-h-[34px] px-3 rounded-lg border border-gray-200 hover:border-[#F97316] inline-flex items-center gap-1.5 text-xs font-semibold text-[#111827]"
+                  className="min-h-[34px] px-3 rounded-lg border border-gray-200 dark:border-white/15 hover:border-[#F97316] inline-flex items-center gap-1.5 text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] transition-colors"
                 >
                   <Heart
                     className={`w-3.5 h-3.5 ${
-                      isFav ? 'fill-[#F97316] text-[#F97316]' : 'text-gray-500'
+                      isFav ? 'fill-[#F97316] text-[#F97316]' : 'text-gray-500 dark:text-[#9CA3AF]'
                     }`}
                   />
                   <span>{isFav ? t.detail.removeFavorite : t.detail.saveFavorite}</span>
@@ -165,29 +172,31 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
             <p className="font-hand text-xl text-[#F97316] leading-none mt-2">
               {t.detail.freshPrep}
             </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#111827] mt-1">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#111827] dark:text-[#F9FAFB] mt-1">
               {getName(restaurant)}
             </h1>
-            <p className="text-sm sm:text-base text-gray-600 mt-2 leading-relaxed">
+            <p className="text-sm sm:text-base text-gray-600 dark:text-[#9CA3AF] mt-2 leading-relaxed">
               {getDescription(restaurant)}
             </p>
           </div>
 
-          <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-gray-700">
+          <div className="pt-4 border-t border-gray-100 dark:border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-gray-700 dark:text-gray-300">
             <span className="inline-flex items-center gap-1 font-semibold">
               <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
               <span className="font-mono tabular-nums">{restaurant.rating.toFixed(1)}</span>
-              <span className="text-gray-400 font-normal">({restaurant.reviewCount})</span>
+              <span className="text-gray-400 dark:text-[#9CA3AF] font-normal">
+                ({restaurant.reviewCount})
+              </span>
             </span>
             <span className="inline-flex items-center gap-1.5 font-mono tabular-nums">
-              <Clock className="w-4 h-4 text-gray-400" />
+              <Clock className="w-4 h-4 text-gray-400 dark:text-[#9CA3AF]" />
               {restaurant.estimatedDeliveryTime}
             </span>
             <span className="font-mono tabular-nums">
               {t.common.delivery}: {formatETB(restaurant.deliveryFee)}
             </span>
-            <span className="inline-flex items-center gap-1 text-gray-500">
-              <MapPin className="w-4 h-4 text-gray-400" />
+            <span className="inline-flex items-center gap-1 text-gray-500 dark:text-[#9CA3AF]">
+              <MapPin className="w-4 h-4 text-gray-400 dark:text-[#9CA3AF]" />
               {getAddress(restaurant)}
             </span>
           </div>
@@ -197,32 +206,32 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
       {/* Food Menu */}
       <section className="space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#111827]">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#111827] dark:text-[#F9FAFB]">
             {t.detail.menuTitle}
           </h2>
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative w-full sm:w-60">
-              <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-gray-400 dark:text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={menuQuery}
                 onChange={(e) => setMenuQuery(e.target.value)}
                 placeholder={t.detail.menuSearchPlaceholder}
                 aria-label={t.detail.menuSearchPlaceholder}
-                className="w-full min-h-[38px] pl-9 pr-3 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30"
+                className="qb-input-glow w-full min-h-[38px] pl-9 pr-3 rounded-xl border border-gray-200 dark:border-white/15 bg-white dark:bg-[#171E2B] text-xs sm:text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1 bg-gray-100/90 rounded-xl">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1 bg-gray-100/90 dark:bg-[#171E2B] border border-gray-200/60 dark:border-white/10 rounded-xl">
               {menuCategories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`min-h-[36px] px-3.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-150 ${
+                  className={`min-h-[36px] px-3.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
                     activeCategory === cat
-                      ? 'bg-white text-[#111827] shadow-xs'
-                      : 'text-gray-600 hover:text-[#111827]'
+                      ? 'bg-[#F97316] text-white shadow-[0_0_14px_rgba(249,115,22,0.35)]'
+                      : 'text-gray-600 dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white'
                   }`}
                 >
                   {formatCategory(cat)}
@@ -249,15 +258,15 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
             <button
               type="button"
               onClick={() => navigate('/cart')}
-              className="w-full min-h-[52px] px-5 rounded-2xl bg-[#111827] hover:bg-gray-800 text-white text-sm font-semibold flex items-center justify-between transition-colors shadow-sm"
+              className="qb-btn-shine w-full min-h-[52px] px-5 rounded-2xl bg-[#111827] dark:bg-[#F97316] hover:bg-gray-800 dark:hover:bg-[#EA580C] text-white text-sm font-semibold flex items-center justify-between transition-colors shadow-sm"
             >
               <span className="inline-flex items-center gap-2">
-                <ShoppingBag className="w-4 h-4 text-[#F97316]" />
+                <ShoppingBag className="w-4 h-4 text-[#F97316] dark:text-white" />
                 <span>
                   {t.detail.viewCart} ({cartCount} {cartCount === 1 ? t.common.item : t.common.items})
                 </span>
               </span>
-              <span className="font-mono tabular-nums text-orange-300">
+              <span className="font-mono tabular-nums text-orange-300 dark:text-white">
                 {formatETB(cartSubtotal)}
               </span>
             </button>
@@ -266,19 +275,19 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
       </section>
 
       {/* Customer Reviews & Leave a Review */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-4 border-t border-gray-200/80">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-4 border-t border-gray-200/80 dark:border-white/10">
         <div className="lg:col-span-7 space-y-4">
           <div>
             <p className="font-hand text-xl text-[#F97316] leading-none">
               {t.detail.reviewsEyebrow}
             </p>
-            <h2 className="font-display text-2xl font-bold text-[#111827] mt-1">
+            <h2 className="font-display text-2xl font-bold text-[#111827] dark:text-[#F9FAFB] mt-1">
               {t.detail.reviewsTitle} ({restaurantReviews.length})
             </h2>
           </div>
 
           {restaurantReviews.length === 0 ? (
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 text-sm text-gray-500">
+            <div className="bg-white dark:bg-[#171E2B] border border-gray-200 dark:border-white/10 rounded-2xl p-6 text-sm text-gray-500 dark:text-[#9CA3AF]">
               {t.detail.noReviews}
             </div>
           ) : (
@@ -286,10 +295,10 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
               {restaurantReviews.map((rev) => (
                 <article
                   key={rev.id}
-                  className="bg-white border border-gray-200/90 rounded-2xl p-5 space-y-2 shadow-xs"
+                  className="bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-2xl p-5 space-y-2 shadow-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-display font-bold text-sm text-[#111827]">
+                    <span className="font-display font-bold text-sm text-[#111827] dark:text-[#F9FAFB]">
                       {rev.customerName}
                     </span>
                     <div className="flex items-center gap-1">
@@ -297,14 +306,18 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
                         <Star
                           key={i}
                           className={`w-3.5 h-3.5 ${
-                            i < rev.rating ? 'fill-amber-400 text-amber-400' : 'text-gray-200'
+                            i < rev.rating
+                              ? 'fill-amber-400 text-amber-400'
+                              : 'text-gray-200 dark:text-white/15'
                           }`}
                         />
                       ))}
                     </div>
                   </div>
-                  <p className="text-sm text-gray-600 leading-relaxed">{rev.comment}</p>
-                  <div className="text-[11px] font-mono text-gray-400">
+                  <p className="text-sm text-gray-600 dark:text-[#9CA3AF] leading-relaxed">
+                    {rev.comment}
+                  </p>
+                  <div className="text-[11px] font-mono text-gray-400 dark:text-gray-500">
                     {new Date(rev.createdAt).toLocaleDateString()}
                   </div>
                 </article>
@@ -315,14 +328,14 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
 
         <form
           onSubmit={handleReviewSubmit}
-          className="lg:col-span-5 bg-white border border-gray-200/90 rounded-2xl p-6 space-y-4 shadow-xs"
+          className="lg:col-span-5 bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-2xl p-6 space-y-4 shadow-xs"
         >
-          <h3 className="font-display text-lg font-bold text-[#111827]">
+          <h3 className="font-display text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">
             {t.detail.writeReviewTitle}
           </h3>
 
           <div>
-            <span className="block text-xs font-semibold text-gray-700 mb-2">
+            <span className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-2">
               {t.detail.ratingLabel}
             </span>
             <div className="flex items-center gap-1.5">
@@ -336,7 +349,9 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
                 >
                   <Star
                     className={`w-6 h-6 transition-colors ${
-                      star <= reviewRating ? 'fill-amber-400 text-amber-400' : 'text-gray-300'
+                      star <= reviewRating
+                        ? 'fill-amber-400 text-amber-400'
+                        : 'text-gray-300 dark:text-white/20'
                     }`}
                   />
                 </button>
@@ -351,13 +366,13 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
               value={reviewComment}
               onChange={(e) => setReviewComment(e.target.value)}
               placeholder={t.detail.reviewPlaceholder}
-              className="w-full p-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+              className="qb-input-glow w-full p-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full min-h-[44px] rounded-xl bg-[#111827] hover:bg-gray-800 text-white text-sm font-semibold transition-colors"
+            className="qb-btn-shine w-full min-h-[44px] rounded-xl bg-[#111827] dark:bg-[#F97316] hover:bg-gray-800 dark:hover:bg-[#EA580C] text-white text-sm font-semibold transition-colors"
           >
             {t.detail.submitReview}
           </button>
@@ -367,13 +382,15 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
       {/* Replace Cart Conflict Modal */}
       {conflictItem && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-xl max-w-sm w-full p-6 shadow-xl space-y-4">
-            <h3 className="text-lg font-bold text-[#111827]">{t.detail.conflictTitle}</h3>
-            <p className="text-sm text-gray-600">
+          <div className="bg-white dark:bg-[#171E2B] border border-gray-200 dark:border-white/15 rounded-xl max-w-sm w-full p-6 shadow-xl space-y-4">
+            <h3 className="text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">
+              {t.detail.conflictTitle}
+            </h3>
+            <p className="text-sm text-gray-600 dark:text-[#9CA3AF]">
               {t.detail.conflictBody}{' '}
               {(() => {
                 const r = restaurants.find((rest) => rest.id === cart[0]?.restaurantId);
@@ -385,7 +402,7 @@ export const RestaurantDetailPage: React.FC<RestaurantDetailPageProps> = ({ rest
               <button
                 type="button"
                 onClick={() => setConflictItem(null)}
-                className="flex-1 min-h-[44px] rounded-lg border border-gray-200 text-sm font-medium text-gray-700"
+                className="flex-1 min-h-[44px] rounded-lg border border-gray-200 dark:border-white/15 text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 {t.common.cancel}
               </button>

@@ -17,7 +17,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({ src, alt, className = '' }
   if (!src || failed) {
     return (
       <div
-        className={`bg-gray-100 flex flex-col items-center justify-center text-gray-400 p-4 ${className}`}
+        className={`bg-gray-100 dark:bg-[#171E2B] flex flex-col items-center justify-center text-gray-400 dark:text-[#9CA3AF] p-4 ${className}`}
       >
         <Utensils className="w-7 h-7 mb-1.5" />
         <span className="text-xs font-medium text-center line-clamp-2">{alt}</span>

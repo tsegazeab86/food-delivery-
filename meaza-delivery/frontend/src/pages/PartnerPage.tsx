@@ -53,79 +53,83 @@ export const PartnerPage: React.FC = () => {
   return (
     <div className="space-y-12">
       {/* Split Hero */}
-      <section className="qb-hero-mesh bg-gray-50/90 border border-gray-200/90 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs">
-        <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center">
-          <p className="font-hand text-2xl font-semibold text-[#F97316] leading-none">
-            {t.partner.eyebrow}
-          </p>
-          <h1
-            className="font-display text-3xl sm:text-4xl font-bold text-[#111827] mt-2.5 leading-[1.1]"
-            style={{ textWrap: 'balance' }}
-          >
-            {t.partner.title}
-          </h1>
-          <p className="text-sm sm:text-base text-gray-600 mt-3 leading-relaxed max-w-lg">
-            {t.partner.subtitle}
-          </p>
+      <div className="qb-ambient-glow">
+        <section className="qb-hero-mesh bg-gray-50/90 dark:bg-[#171E2B]/95 border border-gray-200/90 dark:border-white/10 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs">
+          <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center qb-hero-stagger">
+            <p className="font-hand text-2xl font-semibold text-[#F97316] leading-none">
+              {t.partner.eyebrow}
+            </p>
+            <h1
+              className="font-display text-3xl sm:text-4xl font-bold text-[#111827] dark:text-[#F9FAFB] mt-2.5 leading-[1.1]"
+              style={{ textWrap: 'balance' }}
+            >
+              {t.partner.title}
+            </h1>
+            <p className="text-sm sm:text-base text-gray-600 dark:text-[#9CA3AF] mt-3 leading-relaxed max-w-lg">
+              {t.partner.subtitle}
+            </p>
 
-          <div className="mt-6 inline-flex p-1 bg-gray-200/80 rounded-xl self-start">
-            <button
-              type="button"
-              onClick={() => switchTab('restaurant')}
-              className={`min-h-[40px] px-4 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all ${
-                tab === 'restaurant'
-                  ? 'bg-white text-[#111827] shadow-xs'
-                  : 'text-gray-600 hover:text-[#111827]'
-              }`}
-            >
-              <Store className="w-4 h-4 text-[#F97316]" />
-              <span>{t.partner.restaurantTab}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => switchTab('rider')}
-              className={`min-h-[40px] px-4 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all ${
-                tab === 'rider'
-                  ? 'bg-white text-[#111827] shadow-xs'
-                  : 'text-gray-600 hover:text-[#111827]'
-              }`}
-            >
-              <Bike className="w-4 h-4 text-[#F97316]" />
-              <span>{t.partner.riderTab}</span>
-            </button>
+            <div className="mt-6 inline-flex p-1 bg-gray-200/80 dark:bg-[#0D1117] border border-transparent dark:border-white/10 rounded-xl self-start">
+              <button
+                type="button"
+                onClick={() => switchTab('restaurant')}
+                className={`min-h-[40px] px-4 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all duration-200 ${
+                  tab === 'restaurant'
+                    ? 'bg-white dark:bg-[#F97316] text-[#111827] dark:text-white shadow-xs'
+                    : 'text-gray-600 dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white'
+                }`}
+              >
+                <Store className={`w-4 h-4 ${tab === 'restaurant' ? 'dark:text-white text-[#F97316]' : 'text-[#F97316]'}`} />
+                <span>{t.partner.restaurantTab}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => switchTab('rider')}
+                className={`min-h-[40px] px-4 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all duration-200 ${
+                  tab === 'rider'
+                    ? 'bg-white dark:bg-[#F97316] text-[#111827] dark:text-white shadow-xs'
+                    : 'text-gray-600 dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white'
+                }`}
+              >
+                <Bike className={`w-4 h-4 ${tab === 'rider' ? 'dark:text-white text-[#F97316]' : 'text-[#F97316]'}`} />
+                <span>{t.partner.riderTab}</span>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div className="lg:col-span-6 relative min-h-[240px] bg-gray-100">
-          <SafeImage
-            src="/src/assets/images/injibara_delivery_rider_1796123348841.jpg"
-            alt={t.partner.title}
-            className="w-full h-full object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
-          />
-        </div>
-      </section>
+          <div className="lg:col-span-6 relative min-h-[240px] bg-gray-100 dark:bg-[#0D1117]">
+            <SafeImage
+              src="/src/assets/images/injibara_delivery_rider_1796123348841.jpg"
+              alt={t.partner.title}
+              className="w-full h-full object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
+            />
+          </div>
+        </section>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 bg-white border border-gray-200/90 rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
-          <h2 className="font-display text-2xl font-bold text-[#111827]">
+        <div className="lg:col-span-7 bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
+          <h2 className="font-display text-2xl font-bold text-[#111827] dark:text-[#F9FAFB]">
             {tab === 'restaurant' ? t.partner.restFormTitle : t.partner.riderFormTitle}
           </h2>
 
           {submitted ? (
-            <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3">
-              <div className="flex items-center gap-2.5 text-emerald-800 font-bold text-base">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+            <div className="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 space-y-3">
+              <div className="flex items-center gap-2.5 text-emerald-800 dark:text-emerald-300 font-bold text-base">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 <span>{t.partner.submittedTitle}</span>
               </div>
-              <p className="text-sm text-emerald-900 leading-relaxed">{t.partner.submittedSub}</p>
+              <p className="text-sm text-emerald-900 dark:text-emerald-200 leading-relaxed">
+                {t.partner.submittedSub}
+              </p>
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="min-h-[42px] px-5 rounded-xl bg-[#111827] text-white text-xs font-semibold"
+                className="min-h-[42px] px-5 rounded-xl bg-[#111827] dark:bg-[#F97316] text-white text-xs font-semibold"
               >
                 {t.partner.submitAnother}
               </button>
@@ -134,7 +138,7 @@ export const PartnerPage: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="part-biz" className="block text-xs font-semibold text-gray-700 mb-1.5">
+                  <label htmlFor="part-biz" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                     {tab === 'restaurant' ? t.partner.kitchenName : t.partner.vehicleType}
                   </label>
                   <input
@@ -152,12 +156,12 @@ export const PartnerPage: React.FC = () => {
                           ? 'ኤሌክትሪክ ሞተር / ብስክሌት'
                           : 'Electric Scooter / E-Bike'
                     }
-                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
+                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="part-name" className="block text-xs font-semibold text-gray-700 mb-1.5">
+                  <label htmlFor="part-name" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                     {tab === 'restaurant' ? t.partner.ownerName : t.partner.applicantName}
                   </label>
                   <input
@@ -167,14 +171,14 @@ export const PartnerPage: React.FC = () => {
                     value={applicantName}
                     onChange={(e) => setApplicantName(e.target.value)}
                     placeholder={lang === 'am' ? 'አበበ ከበደ' : 'Abebe Kebede'}
-                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
+                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="part-phone" className="block text-xs font-semibold text-gray-700 mb-1.5">
+                  <label htmlFor="part-phone" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                     {t.partner.phone}
                   </label>
                   <input
@@ -184,12 +188,12 @@ export const PartnerPage: React.FC = () => {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+251 911 234 567"
-                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
+                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="part-city" className="block text-xs font-semibold text-gray-700 mb-1.5">
+                  <label htmlFor="part-city" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                     {t.partner.cityArea}
                   </label>
                   <input
@@ -199,13 +203,13 @@ export const PartnerPage: React.FC = () => {
                     value={cityArea}
                     onChange={(e) => setCityArea(e.target.value)}
                     placeholder={lang === 'am' ? 'እንጅባራ ማዕከል / ቦሌ' : 'Injibara Center / Bole'}
-                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none"
+                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="part-cat" className="block text-xs font-semibold text-gray-700 mb-1.5">
+                <label htmlFor="part-cat" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                   {tab === 'restaurant' ? t.partner.category : t.partner.shiftPref}
                 </label>
                 {tab === 'restaurant' ? (
@@ -213,7 +217,7 @@ export const PartnerPage: React.FC = () => {
                     id="part-cat"
                     value={categoryOrShift}
                     onChange={(e) => setCategoryOrShift(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/30"
+                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 dark:border-white/15 text-sm bg-white dark:bg-[#0D1117] text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.name}>
@@ -226,7 +230,7 @@ export const PartnerPage: React.FC = () => {
                     id="part-cat"
                     value={categoryOrShift}
                     onChange={(e) => setCategoryOrShift(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/30"
+                    className="qb-input-glow w-full min-h-[44px] px-3.5 rounded-xl border border-gray-300 dark:border-white/15 text-sm bg-white dark:bg-[#0D1117] text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                   >
                     <option value="Full-Time Day">
                       {lang === 'am' ? 'ሙሉ ቀን (08:00 – 17:00)' : 'Full-Time Day (08:00 – 17:00)'}
@@ -242,7 +246,7 @@ export const PartnerPage: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="part-notes" className="block text-xs font-semibold text-gray-700 mb-1.5">
+                <label htmlFor="part-notes" className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                   {t.partner.notes}
                 </label>
                 <textarea
@@ -250,7 +254,7 @@ export const PartnerPage: React.FC = () => {
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full p-3.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/30 focus:border-[#F97316]"
+                  className="qb-input-glow w-full p-3.5 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-[#0D1117] text-sm text-[#111827] dark:text-[#F9FAFB] focus:outline-none"
                 />
               </div>
 
@@ -265,12 +269,12 @@ export const PartnerPage: React.FC = () => {
         </div>
 
         {/* Recent Applications Preview List */}
-        <aside className="lg:col-span-5 bg-white border border-gray-200/90 rounded-3xl p-6 shadow-xs space-y-4">
-          <h3 className="font-display text-lg font-bold text-[#111827]">
+        <aside className="lg:col-span-5 bg-white dark:bg-[#171E2B] border border-gray-200/90 dark:border-white/10 rounded-3xl p-6 shadow-xs space-y-4">
+          <h3 className="font-display text-lg font-bold text-[#111827] dark:text-[#F9FAFB]">
             {t.partner.recentApplications}
           </h3>
           {partnerApplications.length === 0 ? (
-            <p className="text-sm text-gray-500 leading-relaxed">
+            <p className="text-sm text-gray-500 dark:text-[#9CA3AF] leading-relaxed">
               {lang === 'am'
                 ? 'እስካሁን የተላከ ማመልከቻ የለም። በግራ በኩል ያለውን ቅጽ ሲሞሉ እዚህ ይታያል።'
                 : 'Submitted preview applications appear here for immediate review before connecting Express & MySQL.'}
@@ -280,23 +284,23 @@ export const PartnerPage: React.FC = () => {
               {partnerApplications.map((app) => (
                 <div
                   key={app.id}
-                  className="qb-card-stack p-4 rounded-2xl bg-gray-50 border border-gray-200/80 space-y-1"
+                  className="qb-card-stack p-4 rounded-2xl bg-gray-50 dark:bg-[#0D1117] border border-gray-200/80 dark:border-white/10 space-y-1"
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-[#F97316] uppercase">
                       {app.type === 'restaurant' ? t.partner.restaurantTab : t.partner.riderTab}
                     </span>
-                    <span className="font-mono text-gray-400">
+                    <span className="font-mono text-gray-400 dark:text-gray-500">
                       {new Date(app.submittedAt).toLocaleTimeString([], {
                         hour: '2-digit',
                         minute: '2-digit',
                       })}
                     </span>
                   </div>
-                  <div className="font-display font-bold text-[#111827]">
+                  <div className="font-display font-bold text-[#111827] dark:text-[#F9FAFB]">
                     {app.businessOrVehicle}
                   </div>
-                  <div className="text-xs text-gray-600">
+                  <div className="text-xs text-gray-600 dark:text-[#9CA3AF]">
                     {app.applicantName} · {app.cityArea}
                   </div>
                 </div>
